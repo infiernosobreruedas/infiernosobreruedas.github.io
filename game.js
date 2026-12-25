@@ -576,7 +576,7 @@ let last=0;function frame(t){requestAnimationFrame(frame);const rt=min(.1,(t-las
  avg+=(rt*1000-avg)*.05;since+=rt;if(since>2.5&&!document.hidden){if(avg>27&&scale>.45){scale=max(.45,scale*.85);since=0;layout();}else since=1.5;}}
 function tick(rt,dr){if(run&&!paused){const n=max(1,Math.ceil(rt/.02));for(let i=0;i<n;i++)step(rt/n);fxStep(rt);if(NET.on)netTick(rt);}else if(!run)T+=rt;
  if(msgT<1e8){msgT-=rt;$('msg').style.opacity=clamp(msgT*3,0,1);}if(cT>0&&(cT-=rt)<.5)$('cd').style.opacity=max(0,cT*2);if(hints>0&&(hints-=rt)<=0)$('hint').style.display='none';if(run&&dr){hud(rt);drawDirt(rt);}$('fl').style.opacity=run?flash:0;if(dr){draw(rt);tags();}}
-(async()=>{if(!G){$('mX').textContent='Este navegador no permite gráficos 3D (WebGL2). Prueba con Chrome actualizado.';return;}
+(async()=>{if(!G){stg.style.width=innerWidth+'px';stg.style.height=innerHeight+'px';stg.style.setProperty('--h',min(innerHeight,480)+'px');$('mT').textContent='No se puede jugar aquí';$('go').hidden=true;$('lg').hidden=true;$('mX').textContent='Este navegador no permite gráficos 3D (WebGL2). Prueba con Chrome actualizado.';return;}
  try{await Promise.race([document.fonts.load('40px Anton'),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
  try{await buildAtlas();$('cab').src=IMG.dash;if(HANDS)await HANDS.load(['whl','arm','bar','bha']);buildWorld(1);}catch(e){$('mX').textContent='No se pudo cargar el juego: '+e.message;throw e;}
  layout();addEventListener('resize',layout);chap=min(G_.ch,CH.length);sel=sv.l;if(location.hash==='#multi')pg=md='mul';$('lg').src=IMG.logo;showMenu();const on=$('vs').querySelector('.on');if(on)$('vs').scrollLeft=on.offsetLeft-20;
