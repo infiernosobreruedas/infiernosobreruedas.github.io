@@ -1,0 +1,10 @@
+yes: standard output: Broken pipe
+Note: src/cl/infierno/tv/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Generating 3072-bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 30 days
+	for: CN=prueba
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/35.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+

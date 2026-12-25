@@ -1,0 +1,81 @@
+    versionName=91.0.4472.114
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:auto_volume.cc(545)] Real current app is AndroidNativeApp
+12-25 20:49:43.766  2507  2507 W chromium: [2507:2507:WARNING:media_control_handler.cc(59)] Unknown player state: 
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:remote_control_application_manager.cc(464)] Local media app AndroidNativeApp (Infierno sobre Ruedas), session_id=f6e57457-319b-4a30-a048-b4fdf4996c1f does not require a remote control app
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:api_reboot_idle_checker.cc(104)] active_activities count=1
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:cast_session_manager_impl.cc(850)] Sending 0 media sessions. (from:OnCurrentAppChanged@chromecast/internal/receiver/cast_session/cast_session_manager_impl.cc:782)
+12-25 20:49:43.766  2507  2507 W chromium: [2507:2507:WARNING:media_control_handler.cc(59)] Unknown player state: 
+12-25 20:49:43.766  2507  2507 W chromium: [2507:2507:WARNING:media_control_handler.cc(59)] Unknown player state: 
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:application_manager_impl.cc(1748)] App starting: AndroidNativeApp (Infierno sobre Ruedas), session_id=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:cast_web_service.cc(193)] Added session: f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:application_identification_settings.cc(422)] new ApplicationIdentificationSettings session_id: f6e57457-319b-4a30-a048-b4fdf4996c1f app_id: AndroidNativeApp universal_app_id: AndroidNativeApp flags: 0 headers: 0
+12-25 20:49:43.766  2507  2507 I chromium: [2507:2507:INFO:application_manager_impl.cc(1762)] App pending: AndroidNativeApp (Infierno sobre Ruedas), session_id=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.767  2507  2595 I chromium: [2507:2595:INFO:mdns_cast_service.cc(759)] Device discovery state is non-idle
+12-25 20:49:43.770  2507  2507 I chromium: [2507:2507:INFO:application_manager_impl.cc(1767)] App started: AndroidNativeApp (Infierno sobre Ruedas), session_id=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.771  2507  2539 I chromium: [2507:2539:INFO:external_mojo_broker.cc(270)] Request for cast_android_native:chromecast.receiver.mojom.ApplicationFactory
+12-25 20:49:43.771  2507  2539 I chromium: [2507:2539:INFO:external_mojo_broker.cc(330)] Found internal cast_android_native
+12-25 20:49:43.778  2507  2596 I chromium: [2507:2596:INFO:v2_transport.cc(434)] Added Cast V2 endpoint: id=f6e57457-319b-4a30-a048-b4fdf4996c1f, socket_factory_id=[REDACTED]
+12-25 20:49:43.780  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(689)] Cast V2 IPC connected: app_id=AndroidNativeApp
+12-25 20:49:43.780  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(871)] Received READY message from app
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.780  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(1701)] Application doesn't support playback device status
+12-25 20:49:43.781  2507  2507 I chromium: [2507:2507:INFO:application_manager_impl.cc(2070)] Focusing foreground application: session=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.781  2507  2507 I chromium: [2507:2507:INFO:media_classifier_manager.cc(159)] app_id: AndroidNativeApp, is_spoken_word_app: 0
+12-25 20:49:43.781  2507  2507 I chromium: [2507:2507:INFO:media_classifier_manager.cc(169)] app_id: AndroidNativeApp, is_movie_app: 0
+12-25 20:49:43.781  2507  2596 I chromium: [2507:2596:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.10): CastV2.Connection.Connect.In
+12-25 20:49:43.781  2507  2596 I chromium: [2507:2596:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.11): CastV2.Connection.Connect.In
+12-25 20:49:43.781  2507  2596 I chromium: [2507:2596:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.12): CastV2.Connection.Connect.In
+12-25 20:49:43.781  2507  2596 I chromium: [2507:2596:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.13): CastV2.Connection.Connect.In
+12-25 20:49:43.781  2507  2507 I chromium: [2507:2507:INFO:application_manager_impl.cc(1772)] App running: AndroidNativeApp (Infierno sobre Ruedas), session_id=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.781  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.781  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.782  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: CastV2.Ipc.Sender.Connected
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(538)] Invisible connection connected: conn=f6e57457-319b-4a30-a048-b4fdf4996c1f:local-client.10:mediacontrol-0, app=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.782  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: CastV2.Ipc.Sender.Connected
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(538)] Invisible connection connected: conn=f6e57457-319b-4a30-a048-b4fdf4996c1f:local-client.11:mediacontrol-0, app=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.782  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: CastV2.Ipc.Sender.Connected
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(538)] Invisible connection connected: conn=f6e57457-319b-4a30-a048-b4fdf4996c1f:local-client.12:mediacontrol-0, app=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:43.782  2507  2507 E chromium: [2507:2507:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: CastV2.Ipc.Sender.Connected
+12-25 20:49:43.782  2507  2507 I chromium: [2507:2507:INFO:application_message_handler.cc(538)] Invisible connection connected: conn=f6e57457-319b-4a30-a048-b4fdf4996c1f:local-client.13:mediacontrol-0, app=f6e57457-319b-4a30-a048-b4fdf4996c1f
+12-25 20:49:45.770  2507  2595 I chromium: [2507:2595:INFO:mdns_app_filter.cc(1768)] MdnsAppFilter: Done announcing.
+12-25 20:50:01.125  2507  2507 W chromium: [2507:2507:WARNING:ccs_manager_impl.cc(1746)] Device does not have a weave device id
+12-25 20:50:01.125  2507  2507 I chromium: [2507:2507:INFO:ccs_transport_https.cc(1431)] No cloud settings for register request
+12-25 20:50:01.125  2507  2507 W chromium: [2507:2507:WARNING:client_auth_signer.cc(178)] No private key, hence empty signature.
+12-25 20:50:01.125  2507  2507 I chromium: [2507:2507:INFO:ccs_manager_impl.cc(1680)] Registering device with CCS: message_id = 47abc82b-66cb-4d2d-a33f-ed5b1f6571c1
+12-25 20:50:01.125  2507  2507 I chromium: [2507:2507:INFO:application_identification_settings.cc(1434)] CreateJwt completed; running all done signing callbacks.
+12-25 20:50:01.125  2507  2507 I chromium: [2507:2507:INFO:application_identification_settings.cc(1439)] Missing signature, return empty JWT
+12-25 20:50:01.125  2507  2507 E chromium: [2507:2507:ERROR:ccs_transport_https.cc(1387)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-25 20:50:01.125  2507  2507 E chromium: [2507:2507:ERROR:cast_auth_headers.cc(168)] Unable to update signature header
+12-25 20:50:01.125  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out
+12-25 20:50:01.175  2507  2507 E chromium: [2507:2507:ERROR:ccs_transport_https.cc(2122)] Received response code 403 for message_id = 47abc82b-66cb-4d2d-a33f-ed5b1f6571c1 - 
+12-25 20:50:01.175  2507  2507 I chromium: [2507:2507:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out.Error
+12-25 20:50:01.175  2507  2507 I chromium: [2507:2507:INFO:ccs_manager_impl.cc(2856)] Scheduling next register for device in time: 219.504 s
+12-25 20:50:03.957  2507  2507 I chromium: [2507:2507:INFO:service_base.h(78)] Size of the map for type AuthTokenResponse is 0
+12-25 20:50:03.971  2507  2507 I chromium: [2507:2507:INFO:service_base.h(246)] Container sizes for type CloudSetting are (session_info_map: 0), (topic_info_map: 21), (pending_events: 0).
+12-25 20:50:04.003  2507  2507 I chromium: [2507:2507:INFO:service_base.h(78)] Size of the map for type LocalDeviceInfo is 0
+12-25 20:50:04.004  2507  2507 I chromium: [2507:2507:INFO:service_base.h(78)] Size of the map for type NetworkInfo is 0
+12-25 20:50:04.063  2507  2507 I chromium: [2507:2507:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=15
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] AppReady=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] AppStarted=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] AppStopped=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Connection.Close.Out=4
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Connection.Connect.In=7
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Ipc.Sender.Connected=4
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Ipc.System.In.Internal=6
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Ipc.System.Out.Internal=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Receiver.DeviceStatus.Out=6
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Receiver.DeviceStatus.Out.Broadcast=3
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Transport.Accept=7
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] CastV2.Transport.Close=7
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-25 20:50:04.063  2507  2507 I chromium: [metrics_stat_logger] Usonia.DirectoryService.SendHeartbeat=2
