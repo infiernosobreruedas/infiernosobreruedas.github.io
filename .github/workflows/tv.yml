@@ -20,7 +20,7 @@ jobs:
           $B/aapt2 link -o o/a.apk -I $J --manifest AndroidManifest.xml --java o/gen o/r.zip
           javac -source 8 -target 8 -bootclasspath $J -classpath $J -d o/c $(find src o/gen -name '*.java')
           $B/d8 --release --min-api 22 --lib $J --output o $(find o/c -name '*.class')
-          (cd o && zip -q a.apk classes.dex); $B/zipalign -f -p 4 o/a.apk o/sin-firma.apk
+          python3 -c "import zipfile;z=zipfile.ZipFile('o/a.apk','a',zipfile.ZIP_DEFLATED);z.write('o/classes.dex','classes.dex');z.close()"; $B/zipalign -f -p 4 o/a.apk o/sin-firma.apk
           mkdir -p ../salida; cp o/sin-firma.apk ../salida/; cp $B/lib/apksigner.jar ../salida/
           keytool -genkeypair -keystore o/p.jks -storepass prueba1 -keypass prueba1 -alias p -dname CN=prueba -keyalg RSA -validity 30
           $B/apksigner sign --ks o/p.jks --ks-pass pass:prueba1 --out o/prueba.apk o/sin-firma.apk
@@ -41,5 +41,5 @@ jobs:
       - name: Guardar resultado
         if: always()
         run: |
-          mkdir -p salida; cp emu.log salida/ 2>/dev/null; cd salida; git init -q -b tv-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app de TV"
+          mkdir -p salida; cp emu.log salida/ 2>/dev/null || true; for f in salida/construir.txt salida/prueba.txt; do [ -f $f ] && echo "::notice::$f $(tail -c 1500 $f | tr '\n' '|')"; done; cd salida; git init -q -b tv-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app de TV"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tv-build
