@@ -1,0 +1,45 @@
+name: App para Android TV
+on:
+  push:
+    paths: ['tv-app/**', '.github/workflows/tv.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir
+        run: |
+          set -e
+          S=$ANDROID_HOME; yes | $S/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          B=$S/build-tools/34.0.0; J=$S/platforms/android-34/android.jar; cd tv-app; mkdir -p o/c
+          $B/aapt2 compile --dir res -o o/r.zip
+          $B/aapt2 link -o o/a.apk -I $J --manifest AndroidManifest.xml --java o/gen o/r.zip
+          javac -source 8 -target 8 -bootclasspath $J -classpath $J -d o/c $(find src o/gen -name '*.java')
+          $B/d8 --release --min-api 22 --lib $J --output o $(find o/c -name '*.class')
+          (cd o && zip -q a.apk classes.dex); $B/zipalign -f -p 4 o/a.apk o/sin-firma.apk
+          mkdir -p ../salida; cp o/sin-firma.apk ../salida/; cp $B/lib/apksigner.jar ../salida/
+          keytool -genkeypair -keystore o/p.jks -storepass prueba1 -keypass prueba1 -alias p -dname CN=prueba -keyalg RSA -validity 30
+          $B/apksigner sign --ks o/p.jks --ks-pass pass:prueba1 --out o/prueba.apk o/sin-firma.apk
+      - name: Probar en una TV simulada
+        continue-on-error: true
+        timeout-minutes: 22
+        run: |
+          sudo chmod 666 /dev/kvm || true
+          S=$ANDROID_HOME; I="system-images;android-31;android-tv;x86"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
+          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "$I" -d tv_1080p
+          $S/emulator/emulator -avd tv -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >emu.log 2>&1 &
+          A=$S/platform-tools/adb; $A wait-for-device; for i in $(seq 90); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 20
+          $A install -r tv-app/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.infierno.tv -c android.intent.category.LEANBACK_LAUNCHER 1
+          foto(){ $A exec-out screencap -p > salida/$1.png; }
+          sleep 60; foto 1-menu; $A shell input keyevent 21; sleep 3; $A shell input keyevent 19; sleep 3; $A shell input keyevent 19; sleep 4; foto 2-flechas
+          $A shell input keyevent 23; sleep 8; foto 3-ok; $A shell input keyevent 4; sleep 5; $A shell input keyevent 23; sleep 45; foto 4-carrera; $A shell input keyevent 4; sleep 6; foto 5-atras
+          $A shell dumpsys package com.google.android.webview | grep -m1 versionName > salida/log.txt; $A logcat -d | grep -iE "cl.infierno|chromium|AndroidRuntime" | tail -80 >> salida/log.txt
+      - name: Guardar resultado
+        if: always()
+        run: |
+          cd salida; git init -q -b tv-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app de TV"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tv-build
