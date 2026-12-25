@@ -1,4 +1,5 @@
 name: App para Android TV
+# prueba tambien los efectos ligeros del juego
 on:
   push:
     paths: ['tv-app/**', '.github/workflows/tv.yml']
