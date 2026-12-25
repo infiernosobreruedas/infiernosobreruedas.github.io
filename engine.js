@@ -47,9 +47,11 @@ void main(){vec3 N=normalize(n),d=wp-uCam;float D=length(d);d/=D;int m=int(col.a
   if(abs(ln.y)<.5){vec2 c=vec2(u/2.6,Y/4.2),i=floor(c),f=fract(c);float r=h(i+sz.w);float arch=.80-max(abs(f.x-.5)-.05,0.)*1.1;
    bool w=abs(f.x-.5)<.25&&f.y>.16&&f.y<arch;
    al*=.75+.5*smoothstep(.5,.44,abs(f.x-.5));if(f.y<.05)al*=.4;
-   if(w&&Y>4.5){al=vec3(.012,.01,.014);sp=.5;float k=step(.05,abs(f.x-.5));if(r>.80)e=(r>.965?vec3(.6,.1,.75):r>.93?vec3(.9,.08,.07):uK_[10])*k*(.25+.9*h(i.yx))*(.5+f.y*.8);}
-   if(Y<4.2){vec2 k=vec2(u/6.,Y);float fx=fract(k.x),z=h(vec2(floor(k.x),sz.w));if(fx>.1&&fx<.9&&Y<3.3){al=vec3(.05,.035,.03)*(.6+.4*sin(Y*24.));if(z>.72)e=vec3(1.,.3,.08)*.55*nz(vec2(u*.1,Y*.1));}if(abs(Y-3.7)<.25&&fx>.1&&fx<.9&&z<.4)e=(z<.2?vec3(1.,.07,.05):vec3(.75,.1,.8))*.9;}
+   if(w&&Y>4.5){al=vec3(.012,.01,.014);sp=.5;float k=step(.05,abs(f.x-.5));if(r>.80)e=(uPb.w>.5?uK_[10]:r>.965?vec3(.6,.1,.75):r>.93?vec3(.9,.08,.07):uK_[10])*k*(.25+.9*h(i.yx))*(.5+f.y*.8);}
+   if(Y<4.2){vec2 k=vec2(u/6.,Y);float fx=fract(k.x),z=h(vec2(floor(k.x),sz.w));if(fx>.1&&fx<.9&&Y<3.3){al=vec3(.05,.035,.03)*(.6+.4*sin(Y*24.));if(z>.72)e=vec3(1.,.3,.08)*.55*nz(vec2(u*.1,Y*.1));}if(abs(Y-3.7)<.25&&fx>.1&&fx<.9&&z<.4)e=uPb.w>.5?vec3(0):(z<.2?vec3(1.,.07,.05):vec3(.75,.1,.8))*.9;}
   }}
+ else if(m==10){float Y=l.y+sz.y*.5,u=q.x+sz.w*13.;al*=.4+1.1*g;if(abs(ln.y)<.5){vec2 c=vec2(u/1.9,Y/3.1),i=floor(c),f=fract(c);float r=h(i+sz.w),t=h(floor(i/3.)+sz.w*3.);if(f.x>.14&&f.x<.86&&f.y>.24&&f.y<.86){vec3 rf=fogc(reflect(d,N));al=vec3(.02,.022,.026);sp=.6;e=rf*(t>.7?.03:.16)*(.4+.6*f.y);if(r>.91)e=uK_[10]*(.25+.8*h(i.yx))*(.4+f.y*.6);}al*=.55+.45*smoothstep(0.,.3,nz(vec2(u*.05,Y*.03)));if(Y<3.4)al*=.5;}}
+ else if(m==11){vec2 c=vec2(q.x/1.7,q.y/.8);c.x+=.5*mod(floor(c.y),2.);vec2 f=fract(c);al*=(.4+g*1.1)*(.8+.4*h(floor(c)));if(f.x<.06||f.y<.11)al*=.5;}
  else if(m==2){e=al*.7;al*=.1;ff*=.5;}
  else if(m==3){vec3 r=reflect(d,N);al=mix(al,vec3(.10,.045,.03),smoothstep(.42,.62,g)*.8);sp=.7;e=fogc(r)*.35*pow(1.-max(dot(-d,N),0.),2.);}
  else if(m==4){al*=.5+g;if(fract(l.x*.7)<.05)al*=.3;if(abs(abs(l.x)-sz.x*.43)<.16)al=vec3(.5,.38,.04)*(.5+g);}
@@ -83,7 +85,7 @@ void main(){vec2 q=uv*2.-1.;q.y-=uOff;vec3 d=normalize(uX*q.x*uK.x+uY*q.y*uK.y+u
  vec2 k=d.xz/(max(d.y,0.)+.16);float n=nz(k*.05+uT*.0012)*.6+nz(k*.16-uT*.002)*.4;c*=.45+1.15*n;c+=uK_[7]*smoothstep(.45,.8,n)*max(d.y,0.)*.7;
  vec3 U=normalize(cross(M,vec3(0,1,0))),V=cross(U,M);vec2 m=vec2(dot(d,U),dot(d,V))/max(uMo.w,.01);float r=length(m);
  if(uMo.w>0.&&dot(d,M)>0.){c+=uK_[6]*.36*exp(-max(r-1.,0.)*2.6);if(r<1.05){float s=nz(m*.10+.2)*.55+nz(m*.33)*.45;vec3 mc=uK_[6]*(.32+1.1*smoothstep(.25,.75,s))*(1.-.4*r*r);c=mix(c,mc*(1.-.18*smoothstep(.5,.75,n)),smoothstep(1.03,.97,r));}}
- float an=(atan(d.x,d.z)-uYaw)*34.;if(uPa.x>1.5){for(int i=0;i<2;i++){float f=float(1-i),q=an*.035+f*.37;float H=(.015+.27*pow(nz(vec2(q,.2+f*.3)),1.5)+.03*nz(vec2(q*6.,.7)))*(.62+.5*f);if(d.y<H){float sn=nz(vec2(q*5.,d.y*3.))*uPb.y;c=mix(mix(uK_[1]*.3,vec3(.3,.38,.48),sn*.6),fogc(d),.42+.25*f);}}}
+ float an=(atan(d.x,d.z)-uYaw)*34.;if(uPa.x>1.5){for(int i=0;i<2;i++){float f=float(1-i),q=an*.035+f*.37;float H=(.015+.27*pow(nz(vec2(q,.2+f*.3)),1.5)+.03*nz(vec2(q*6.,.7)))*(.62+.5*f);if(uPb.z>.5){float w=q*.16+f*.21;float R1=1.-abs(2.*nz(vec2(w,.31+f*.2))-1.);H=(.09+.30*R1*nz(vec2(w*.37,.7))*1.5+.028*nz(vec2(w*5.,.2))+.010*nz(vec2(w*19.,.4)))*(.62+.5*f);}if(d.y<H){float sn=nz(vec2(q*5.,d.y*3.))*uPb.y+smoothstep(.06,.15,d.y+.05*nz(vec2(q*1.1,d.y*5.))-.02)*uPb.z*(.25+1.1*smoothstep(.35,.65,nz(vec2(q*1.3+d.y*1.7,d.y*3.1))));c=mix(mix(uK_[1]*.3,vec3(.3,.38,.48)+uPb.z*vec3(.42,.40,.38),min(sn*.6+uPb.z*sn*.3,1.)),fogc(d),(uPb.z>.5?.16:.42)+.25*f);}}}
  else if(uPa.x>.5)for(int i=0;i<2;i++){float f=float(i),x=an*(1.+f*.6)+f*7.,I=floor(x),F=fract(x)-.5,H=.05+.17*h(I+f*31.)*(1.-f*.25);float w=.42-.12*h(I+3.);float top=H+.07*max(0.,1.-abs(F)*9.)*step(.35,h(I+9.));
   if(d.y<top&&abs(F)<w){vec3 s=mix(uK_[1]*.25,fogc(d),.55-.2*f);vec2 g=vec2(F*9.,d.y*150.);if(h(floor(g.x)+floor(g.y)*17.+I)>.86&&abs(fract(g.x)-.5)<.3&&abs(fract(g.y)-.5)<.3)s+=uK_[10]*.5;c=s;}}
  o=vec4(tone(mix(c,fogc(d),smoothstep(.045,0.,d.y)*.9)),1.);}`),
