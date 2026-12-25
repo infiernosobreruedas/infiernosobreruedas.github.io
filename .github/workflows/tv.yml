@@ -37,7 +37,7 @@ jobs:
           $A install -r tv.apk; $A logcat -c; $A shell monkey -p cl.infierno.tv -c android.intent.category.LEANBACK_LAUNCHER 1
           foto(){ $A exec-out screencap -p > salida/$1.png; }
           sleep 60; foto 1-menu; $A shell input keyevent 21; sleep 3; $A shell input keyevent 19; sleep 3; $A shell input keyevent 19; sleep 4; foto 2-flechas
-          $A shell input keyevent 23; sleep 8; foto 3-ok; $A shell input keyevent 4; sleep 5; $A shell input keyevent 23; sleep 45; foto 4-carrera; $A shell input keyevent 4; sleep 6; foto 5-atras
+          $A shell input keyevent 23; sleep 8; foto 3-ok; $A shell input keyevent 4; sleep 5; $A shell input keyevent 23; sleep 45; foto 4-carrera; $A shell input keyevent 4; sleep 6; foto 5-atras; $A shell input keyevent 22; sleep 2; $A shell input keyevent 23; sleep 6; foto 6-menu; $A shell input keyevent 19; sleep 2; $A shell input keyevent 23; sleep 4; foto 7-arriba; $A shell input keyevent 22; sleep 2; $A shell input keyevent 23; sleep 5; foto 8-garage
           $A shell dumpsys package com.google.android.webview | grep -m1 versionName > salida/log.txt; $A logcat -d | grep -iE "cl.infierno|chromium|AndroidRuntime" | tail -80 >> salida/log.txt
       - name: Guardar resultado
         if: always()
