@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Construir
         run: |
-          set -e
+          set +o pipefail; mkdir -p salida; exec > >(tee salida/construir.txt) 2>&1
           S=$ANDROID_HOME; yes | $S/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
           B=$S/build-tools/34.0.0; J=$S/platforms/android-34/android.jar; cd tv-app; mkdir -p o/c
           $B/aapt2 compile --dir res -o o/r.zip
@@ -28,7 +28,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 22
         run: |
-          sudo chmod 666 /dev/kvm || true
+          set +e +o pipefail; sudo chmod 666 /dev/kvm; exec > >(tee salida/prueba.txt) 2>&1
           S=$ANDROID_HOME; I="system-images;android-31;android-tv;x86"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
           echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "$I" -d tv_1080p
           $S/emulator/emulator -avd tv -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >emu.log 2>&1 &
@@ -41,5 +41,5 @@ jobs:
       - name: Guardar resultado
         if: always()
         run: |
-          cd salida; git init -q -b tv-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app de TV"
+          mkdir -p salida; cp emu.log salida/ 2>/dev/null; cd salida; git init -q -b tv-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app de TV"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tv-build
