@@ -107,7 +107,7 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
     }
 
     private final class Puente {
-        @JavascriptInterface public void salir() { runOnUiThread(MainActivity.this::finish); }
+        @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finish(); } }); }
     }
 
     private void js(String c) { if (web != null) web.evaluateJavascript(c, null); }
