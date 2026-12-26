@@ -1,0 +1,34 @@
+'use strict';
+// Sonido hecho por codigo: motor, viento, ametralladoras, choques, helicoptero y musica.
+const SON = (() => {
+  let c, out, mus, vz, ns, eng, heli, on = true, paso = 0, prox = 0, inten = 0;
+  const nodo = (v, a) => { const g = c.createGain(); g.gain.value = v; g.connect(a || out); return g; };
+  function iniciar() {
+    if (c) { c.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; c = new A();
+    const cp = c.createDynamicsCompressor(); cp.connect(c.destination); out = c.createGain(); out.gain.value = on ? .8 : 0; out.connect(cp); mus = nodo(.30); vz = c.createGain(); vz.gain.value = on ? 1.25 : 0; vz.connect(cp);
+    ns = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = ns.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 300; const g = nodo(0); f.connect(g); const o = [['sawtooth', 1], ['square', .5], ['sine', 2.01]].map(([t, k]) => { const q = c.createOscillator(); q.type = t; q.frequency.value = 50 * k; q.connect(f); q.start(); return [q, k]; });
+    const w = c.createBufferSource(); w.buffer = ns; w.loop = true; const wf = c.createBiquadFilter(); wf.type = 'bandpass'; wf.frequency.value = 500; wf.Q.value = .5; const wg = nodo(0); w.connect(wf).connect(wg); w.start(); eng = { o, f, g, wf, wg };
+    const h = c.createBufferSource(); h.buffer = ns; h.loop = true; const hf = c.createBiquadFilter(); hf.type = 'lowpass'; hf.frequency.value = 260; const hm = c.createGain(); hm.gain.value = .5; const l = c.createOscillator(); l.type = 'sawtooth'; l.frequency.value = 11; const lg = c.createGain(); lg.gain.value = .5; l.connect(lg).connect(hm.gain); l.start(); const hg = nodo(0); h.connect(hf).connect(hm).connect(hg); h.start(); heli = hg;
+    prox = c.currentTime + .1;
+  }
+  function ruido(dur, tipo, f0, f1, v, q = .8, a) { if (!c) return; const t = c.currentTime, s = c.createBufferSource(); s.buffer = ns; s.loop = true; const f = c.createBiquadFilter(); f.type = tipo; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(f).connect(g).connect(a || out); s.start(t, Math.random()); s.stop(t + dur); }
+  function tono(tipo, f0, f1, dur, v, cu = 0, a) { if (!c) return; const t = c.currentTime + cu, o = c.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(a || out); o.start(t); o.stop(t + dur); }
+  const BA = [41.2, 41.2, 41.2, 49, 41.2, 41.2, 55, 49], AR = [164.8, 196, 246.9, 329.6, 246.9, 196, 293.7, 246.9];
+  return {
+    iniciar, mudo() { on = !on; if (out) { out.gain.cancelScheduledValues(0); out.gain.value = on ? .8 : 0; vz.gain.value = on ? 1.25 : 0; } return on; }, get ctx() { return c; },
+    // mientras alguien habla, el resto del sonido baja
+    habla(b, des, fin) { const s = c.createBufferSource(); s.buffer = b; s.connect(vz); s.onended = () => { this.calla(); fin(); }; s.start(0, des); if (on) out.gain.setTargetAtTime(.34, c.currentTime, .06); return s; }, calla() { if (c && on) out.gain.setTargetAtTime(.8, c.currentTime, .25); }, get activo() { return on; },
+    cuadro(v, turbo, dh, nivel, juego) {
+      if (!c) return; const t = c.currentTime, k = Math.min(1, v / 66), m = .55 + ((v / 13) % 1) * .45;
+      for (const [o, q] of eng.o) o.frequency.setTargetAtTime((38 + 62 * m + (turbo ? 26 : 0)) * q, t, .05); eng.f.frequency.setTargetAtTime(180 + 700 * k + (turbo ? 700 : 0), t, .1);
+      eng.g.gain.setTargetAtTime(juego ? .05 + .10 * k : 0, t, .1); eng.wg.gain.setTargetAtTime(juego ? .16 * k * k + (turbo ? .1 : 0) : 0, t, .1); eng.wf.frequency.setTargetAtTime(300 + 900 * k, t, .1); heli.gain.setTargetAtTime(juego && dh < 200 ? 1.1 / (1 + dh * .022) : 0, t, .2);
+      inten += (nivel - inten) * .02; if (prox < t - .5) prox = t + .05;
+      while (prox < t + .12) { const cu = Math.max(0, prox - t), i = paso % 8; if (nivel > 0) { tono('sawtooth', BA[(paso >> 3) % 4 === 3 ? 7 - i : i], BA[i] * .98, .16, .34, cu, mus); if (i % 4 === 0) tono('sine', 125, 42, .16, .8, cu, mus); if (inten > .8) { if (i % 2) ruido(.05, 'highpass', 7000, 6000, .16, .7, mus); if (i === 4) ruido(.14, 'bandpass', 1900, 900, .5, .7, mus); } if (inten > 1.5) tono('square', AR[(paso * 3) % 8], AR[(paso * 3) % 8], .10, .07, cu, mus); } paso++; prox += .118; }
+    },
+    tiro() { ruido(.09, 'bandpass', 2400, 500, .42, .6); tono('square', 190, 60, .06, .13); }, tiroEne(v) { ruido(.10, 'bandpass', 1300, 380, .30 * v, .7); }, impacto() { ruido(.05, 'highpass', 5200, 3000, .16); tono('triangle', 1500, 600, .05, .06); },
+    explo(v = 1) { ruido(1.3, 'lowpass', 1500, 60, 1.0 * v); tono('sine', 95, 28, .7, .9 * v); }, choque(v = 1) { ruido(.35, 'bandpass', 1500, 250, .9 * v, .5); tono('square', 150, 45, .16, .3 * v); }, golpe() { tono('sine', 150, 50, .16, .8); ruido(.10, 'lowpass', 900, 200, .5); },
+    misil() { ruido(.8, 'bandpass', 700, 3200, .5, .8); }, alarma() { tono('square', 880, 880, .09, .10); tono('square', 660, 660, .09, .10, .12); }, turbo() { ruido(.8, 'bandpass', 300, 2600, .5, 1.2); tono('sawtooth', 90, 380, .7, .13); },
+    alien() { [220, 277, 330, 440, 554].forEach((f, i) => tono('sine', f, f * 1.01, .9, .16, i * .11)); }, boton() { tono('triangle', 520, 780, .08, .14); }, pistola() { ruido(.12, 'bandpass', 1700, 400, .5, .6); tono('square', 150, 50, .08, .16); }, recarga() { ruido(.05, 'highpass', 3000, 2500, .25); setTimeout(() => ruido(.06, 'highpass', 2200, 3400, .3), 420); setTimeout(() => ruido(.05, 'highpass', 4000, 3000, .3), 900); }, paso() { ruido(.07, 'lowpass', 700, 180, .16); }, tecla() { tono('square', 1250, 1250, .035, .05); }, herida() { tono('sine', 190, 70, .16, .5); ruido(.08, 'lowpass', 1100, 300, .4); }, vidrio() { ruido(.5, 'highpass', 5200, 8000, .35, 1.4); }, bien() { [523, 659, 784].forEach((f, i) => tono('triangle', f, f, .22, .16, i * .1)); }, grunido(g, v = .7) { const f = g ? 62 : 85 + Math.random() * 45; tono('sawtooth', f * 1.35, f * .7, g ? 1.1 : .55, (g ? .5 : .20) * v); tono('square', f * .68, f * .5, g ? 1.2 : .5, (g ? .28 : .09) * v); ruido(g ? .9 : .45, 'bandpass', g ? 420 : 680, 220, (g ? .6 : .26) * v, 2.5); }, valvula() { for (let i = 0; i < 4; i++) setTimeout(() => ruido(.12, 'bandpass', 1900 - i * 250, 900, .3, 6), i * 170); setTimeout(() => ruido(.9, 'lowpass', 900, 90, .5), 700); }, fumiga() { ruido(1.6, 'bandpass', 2600, 1500, .22, .5); }, cerca() { ruido(.16, 'bandpass', 900, 500, .5, 1.5); }
+  };
+})();
