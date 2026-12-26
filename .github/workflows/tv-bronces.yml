@@ -1,0 +1,46 @@
+name: App Los Bronces para Android TV
+on:
+  push:
+    paths: ['tv-bronces/**', '.github/workflows/tv-bronces.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir
+        run: |
+          set +o pipefail; mkdir -p salida; exec > >(tee salida/construir.txt) 2>&1
+          S=$ANDROID_HOME; yes | $S/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;35.0.0" >/dev/null
+          B=$S/build-tools/35.0.0; J=$S/platforms/android-34/android.jar; cd tv-bronces; mkdir -p o/c
+          $B/aapt2 compile --dir res -o o/r.zip
+          $B/aapt2 link -o o/a.apk -I $J --manifest AndroidManifest.xml --java o/gen o/r.zip
+          ${JAVA_HOME_17_X64:-$JAVA_HOME}/bin/javac -source 8 -target 8 -bootclasspath $J -classpath $J -d o/c $(find src o/gen -name '*.java')
+          $B/d8 --release --min-api 22 --lib $J --output o $(find o/c -name '*.class')
+          python3 -c "import zipfile;z=zipfile.ZipFile('o/a.apk','a',zipfile.ZIP_DEFLATED);z.write('o/classes.dex','classes.dex');z.close()"; $B/zipalign -f -p 4 o/a.apk o/sin-firma.apk
+          mkdir -p ../salida; cp o/sin-firma.apk ../salida/; cp $B/lib/apksigner.jar ../salida/
+          keytool -genkeypair -keystore o/p.jks -storepass prueba1 -keypass prueba1 -alias p -dname CN=prueba -keyalg RSA -validity 30
+          $B/apksigner sign --ks o/p.jks --ks-pass pass:prueba1 --out o/prueba.apk o/sin-firma.apk
+      - name: Probar en una TV simulada
+        continue-on-error: true
+        timeout-minutes: 22
+        run: |
+          set +e +o pipefail; sudo chmod 666 /dev/kvm; exec > >(tee salida/prueba.txt) 2>&1
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME; S=$ANDROID_HOME; I="system-images;android-31;android-tv;x86"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
+          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "$I" -d tv_1080p
+          mkdir -p ~/.android; [ -f ~/.android/adbkey ] || $S/platform-tools/adb keygen ~/.android/adbkey; $S/platform-tools/adb start-server
+          $S/emulator/emulator -avd tv -skip-adb-auth -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -memory 3072 >emu.log 2>&1 &
+          A=$S/platform-tools/adb; timeout 240 $A wait-for-device || { cat emu.log; exit 0; }; for i in $(seq 90); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 20
+          $A install -r tv-bronces/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.bronces.tv -c android.intent.category.LEANBACK_LAUNCHER 1
+          foto(){ $A exec-out screencap -p > salida/$1.png; }
+          k(){ $A shell input keyevent $1; }
+          sleep 75; foto 1-menu; k 20; sleep 3; foto 2-abajo; k 19; sleep 3; k 23; sleep 8; foto 3-llamada; k 23; sleep 9; foto 4-video; k 23; sleep 25; foto 5-auto; k 22; sleep 4; k 4; sleep 5; foto 6-pausa; k 4; sleep 8; foto 7-sigue; k 4; sleep 4; k 4; sleep 2
+          $A shell dumpsys package com.google.android.webview | grep -m1 versionName > salida/log.txt; $A logcat -d | grep -iE "cl.bronces|chromium|AndroidRuntime" | tail -80 >> salida/log.txt
+      - name: Guardar resultado
+        if: always()
+        run: |
+          mkdir -p salida; cp emu.log salida/ 2>/dev/null || true; for f in salida/construir.txt salida/prueba.txt; do [ -f $f ] && echo "::notice::$f $(tail -c 1500 $f | tr '\n' '|')"; done; cd salida; git init -q -b bronces-build; git add -A; git -c user.name=actions -c user.email=actions@github.com commit -qm "Resultado de la app Los Bronces"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bronces-build
