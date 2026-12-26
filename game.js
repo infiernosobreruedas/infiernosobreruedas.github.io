@@ -381,16 +381,18 @@ function pad(dt){celPaso(dt);let g=window.TVP||null;if(!g)try{const L=navigator.
  PD.b=g.buttons.map((_,i)=>B(i));}
 // ---- celular como control de la TV: llega su estado completo; los botones son contadores para no perder toques
 const TVA=/[?&]tv=1/.test(location.search),CEL={s:0,b:0,r:0,t:0,h:-1,on:false,m:null,l:null,v:0,o:0,ver:false};let celC='';try{celC=localStorage.getItem('am_cel')||'';}catch(e){}
-function celDato(d){if(d.v!==1||!Array.isArray(d.f)||!Array.isArray(d.n))return;const n=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):0,L=CEL.l;CEL.l={f:d.f.slice(0,5).map(v=>n(v,0,1e6)),n:d.n.slice(0,9).map(v=>n(v,0,1e6)),o:(Array.isArray(d.o)?d.o:[]).slice(0,8).map(v=>n(v,0,1e6))};CEL.v=performance.now();CEL.s=n(d.s,-1,1);CEL.b=d.b?1:0;CEL.r=d.r?1:0;CEL.t=d.t?1:0;CEL.h=n(d.h,-1,4)|0;if(!L)return;
+function celDato(d){if(d.v!==1||!Array.isArray(d.f)||!Array.isArray(d.n))return;const n=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):0,L=CEL.l;CEL.l={f:d.f.slice(0,5).map(v=>n(v,0,1e6)),n:d.n.slice(0,9).map(v=>n(v,0,1e6)),o:(Array.isArray(d.o)?d.o:[]).slice(0,8).map(v=>n(v,0,1e6))};CEL.v=performance.now();CEL.s=n(d.s,-1,1);CEL.b=d.b?1:0;CEL.r=d.r?1:0;CEL.t=d.t?1:0;CEL.h=n(d.h,-1,4)|0;celAvance(d.c);if(!L)return;
  CEL.l.f.forEach((v,i)=>{if(v!==L.f[i])fire(i);});const k=i=>CEL.l.n[i]!==undefined&&CEL.l.n[i]!==L.n[i];if([0,1,2,3,4,5].some(k))padUI(true);if(inMenu()){if(k(0))nav(0,-1);if(k(1))nav(0,1);if(k(2))nav(-1,0);if(k(3))nav(1,0);if(k(4)){PD.key=0;press();}if(k(5)&&!k(6))back();}
  if(k(6)&&run){pause();if(paused)foco($('bP'));}if(k(7)&&run)setView(1-view);if(k(8)&&run)$('bS').click();
  CEL.l.o.forEach((v,i)=>{if(L.o[i]===undefined||v===L.o[i]||(OPC[i]==='e'&&run))return;if(!opcion(OPC[i])&&!run&&!CEL.ver)menu();CEL.o=0;});}
+// avance que llega desde el celular: se carga una vez por envio y nunca en medio de una carrera
+let avId=0,avR=0;function celAvance(c){if(!c||typeof c.t!=='string'||c.t.length>900||!Number.isSafeInteger(c.i)||c.i<1||c.i===avId)return;avId=c.i;if(run)avR=3;else{avR=cargaCodigo(c.t)?1:2;if(avR===1&&!CEL.ver)menu();}CEL.o=0;}
 function celEstado(e){CEL.on=e==='si';CEL.l=null;CEL.s=CEL.b=CEL.r=CEL.t=0;CEL.h=-1;if(CEL.on){padUI(true);au_=0;PD.key=0;try{localStorage.setItem('am_cel',celC);}catch(_){}if(CEL.ver)setTimeout(()=>CEL.on&&celCierra(),900);}else if(run&&!paused&&!NET.on&&CEL.ha){pause();foco($('bP'));say('Celular desconectado');}CEL.ha=CEL.on;celPinta();}
 const celPinta=()=>{$('cE').textContent=CEL.on?'¡Celular conectado!':'Esperando al celular…';$('cE').classList.toggle('gold',CEL.on);};
 function celUne(){if(CEL.m||!window.MANDO)return;if(!/^\d{6}$/.test(celC)){const a=crypto.getRandomValues(new Uint32Array(1))[0];celC=String(100000+a%900000);}CEL.m=MANDO.abre('tv',celC,{dato:celDato,estado:celEstado});}
 function celAbre(){celUne();const b=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'')+'control.html',m=MANDO.qr(b+'#'+celC),c=$('cQ'),z=8;if(m){c.width=c.height=(m.length+8)*z;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';m.forEach((f,i)=>f.forEach((v,j)=>{if(v)g.fillRect((j+4)*z,(i+4)*z,z,z);}));}$('cC').textContent=celC.slice(0,3)+' '+celC.slice(3);$('cU').textContent=b.replace(/^https?:\/\//,'');CEL.ver=true;$('cel').hidden=false;celPinta();foco($('cX'));}
 function celCierra(){CEL.ver=false;$('cel').hidden=true;menu();if(document.body.classList.contains('pad'))foco($('go'));}
-function celPaso(rt){if(!CEL.on)return;if(performance.now()-CEL.v>1300){CEL.s=CEL.b=CEL.r=CEL.t=0;CEL.h=-1;}if((CEL.o-=rt)>0)return;CEL.o=.2;CEL.m.enviar({v:1,z:zur?1:0,o:[mute?0:1,cal,G.LIG?1:0,view?1:0,zur?1:0,aut?1:0,rb?1:0,gir?1:0],r:run?1:0,m:inMenu()&&!(run&&paused)||over?1:run&&paused?1:0,p:paused?1:0,q:$('bS').classList.contains('seg')?1:0,a:round(P.arm),t:round(P.tur||0),w:W.map(w=>round(w.t/w.cd*100)/100)});}
+function celPaso(rt){if(!CEL.on)return;if(performance.now()-CEL.v>1300){CEL.s=CEL.b=CEL.r=CEL.t=0;CEL.h=-1;}if((CEL.o-=rt)>0)return;CEL.o=.2;CEL.m.enviar({v:1,z:zur?1:0,k:[avId,avR,G_.ch],o:[mute?0:1,cal,G.LIG?1:0,view?1:0,zur?1:0,aut?1:0,rb?1:0,gir?1:0],r:run?1:0,m:inMenu()&&!(run&&paused)||over?1:run&&paused?1:0,p:paused?1:0,q:$('bS').classList.contains('seg')?1:0,a:round(P.arm),t:round(P.tur||0),w:W.map(w=>round(w.t/w.cd*100)/100)});}
 // botones que manda la app de la TV
 window.tvTecla=(c,d,rp)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,repeat:!!rp,bubbles:true,cancelable:true}));
 window.tvJoy=(a,b)=>{window.TVP=a?{connected:true,mapping:'standard',axes:a,buttons:b.map(v=>({pressed:v>.35,value:v}))}:null;};
@@ -408,7 +410,7 @@ addEventListener('pointermove',e=>{const q=DE.get(e.pointerId);if(!q||(e.pointer
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const q=DE.get(e.pointerId);if(!q)return;DE.delete(e.pointerId);if(q.g&&!In.d&&!In.r)bh=1;dedos();});
 // si el dedo sigue sobre el arma, vuelve a disparar apenas recarga
 const manten=rt=>{if(CEL.h>=0)fire(CEL.h);bh=max(0,bh-rt);for(const q of DE.values())if(typeof q.k==='number')fire(q.k);};
-addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
 IMG&&[0,1,2,3,4].forEach(i=>{const b=document.createElement('button');b.setAttribute('aria-label',['Ametralladora','Lanzallamas','Misil','Sierra','Calavera'][i]);b.innerHTML='<img alt=""><i></i>';b.firstChild.src=IMG['w'+i];WB.push(b);$('wp').append(b);W[i].el=b.lastChild;});
 function setView(v){view=v;try{localStorage.setItem('am_view',v);}catch(e){}const on=run&&v,b=CV.bike;$('cab').src=IMG[b?'tank':'dash'];$('cab').style.display=$('hnd').style.display=on?'block':'none';document.body.classList.toggle('int',on);$('mir').style.display=on&&!b?'block':'none';bx.clearRect(0,0,bl.width,bl.height);}
 // ================= multijugador
@@ -514,7 +516,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  if(d.b&&G_.sk>=VEH[sv2].cost){G_.sk-=VEH[sv2].cost;G_.bus=1;G_.veh=sv2;saveG();}
  if(d.u&&G_.up[d.u]<5&&G_.ge>=cost(d.u)){G_.ge-=cost(d.u);G_.up[d.u]++;saveG();}
  if(d.o==='cp'){const t=codigo();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>note('Código copiado','Pégalo en Opciones del otro lugar.'),()=>{const c=$('cod');c.value=t;c.select();note('Copia el código','Está en el cuadro de Opciones.');});return;}
- if(d.o==='cl'){const ok=cargaCodigo($('cod').value);if(ok)menu();note(ok?'Avance cargado':'Código no válido',ok?'Capítulo '+min(G_.ch,6)+', nivel '+sv.l+' de Supervivencia.':'Copia el código completo e intenta de nuevo.');return;}
+ if(d.o==='cl'){if(!$('cod').value.trim()&&navigator.clipboard&&navigator.clipboard.readText&&!TVA){navigator.clipboard.readText().then(t=>{$('cod').value=t.trim()||'-';$('rp').querySelector('[data-o=cl]').click();},()=>note('Falta el código','Pégalo en el cuadro y toca Cargar.'));return;}const ok=cargaCodigo($('cod').value);if(ok)menu();note(ok?'Avance cargado':'Código no válido',ok?'Capítulo '+min(G_.ch,CH.length)+', nivel '+sv.l+' de Supervivencia.':'Copia el código completo e intenta de nuevo.');return;}
  if(d.o==='c'){celAbre();return;}if(opcion(d.o))return;menu();});
 // una opcion se cambia igual desde el menu o desde el celular que hace de control
 const OPC=['s','q','e','v','z','a','r','g'];
