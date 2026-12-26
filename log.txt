@@ -1,0 +1,81 @@
+    versionName=91.0.4472.114
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:grpc_auth_manager_with_grpc_ipc.cc(59)] IPC for Auth.AuthReadyStreaming closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:distributed_service_discovery_with_grpc_ipc.cc(147)] IPC for DistributedServiceDiscovery.AddService closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:distributed_service_discovery_with_grpc_ipc.cc(60)] IPC for DistributedServiceDiscovery.UpdateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:metrics_recorder_with_grpc_ipc.cc(142)] IPC for MetricsRecorder.RecordMetrics closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:synchronous_sound_player_with_grpc_ipc.cc(171)] IPC for SynchronousSoundPlayer.UpdateSound closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:ipc_common.h(444)] Error in fetching local device info: [error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:directory_service_with_grpc_ipc.cc(118)] IPC for DirectoryService.ObserveCommonTime closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:directory_service_with_grpc_ipc.cc(274)] IPC for DirectoryService.UpdateStateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:directory_service_with_grpc_ipc.cc(376)] IPC for DirectoryService.UpdateMessageObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 E chromium: [2481:2538:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:15.264  2481  2538 W chromium: [2481:2538:WARNING:state_manager_with_grpc_ipc.cc(73)] IPC for StateManager.ReceiveStateUpdates closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-26 20:08:18.301   494   596 W InputDispatcher: Window b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is unresponsive: b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5002ms for KeyEvent
+12-26 20:08:18.301   494   596 W InputDispatcher: Canceling events for b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) because it is unresponsive
+12-26 20:08:18.301   494   596 I WindowManager: ANR in cl.bronces.tv/cl.bronces.tv.MainActivity. Reason:b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5002ms for KeyEvent
+12-26 20:08:18.903  3099  3103 I cl.bronces.tv: Thread[2,tid=3103,WaitingInMainSignalCatcherLoop,Thread*=0xebb06210,peer=0xa4140c38,"Signal Catcher"]: reacting to signal 3
+12-26 20:08:18.904  3099  3103 I cl.bronces.tv: 
+12-26 20:08:19.718  3099  3103 I cl.bronces.tv: Wrote stack traces to tombstoned
+12-26 20:08:20.898   494   596 I InputDispatcher: b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) spent 7602ms processing KeyEvent
+12-26 20:08:20.898   494   596 I InputDispatcher: b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) spent 2597ms processing KeyEvent
+12-26 20:08:24.029   494  4422 E ActivityManager: ANR in cl.bronces.tv (cl.bronces.tv/.MainActivity)
+12-26 20:08:24.029   494  4422 E ActivityManager: Reason: Input dispatching timed out (b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5002ms for KeyEvent)
+12-26 20:08:24.029   494  4422 E ActivityManager: Parent: cl.bronces.tv/.MainActivity
+12-26 20:08:24.029   494  4422 E ActivityManager:   103% 3099/cl.bronces.tv: 4.2% user + 99% kernel / faults: 1224 minor 42 major
+12-26 20:08:24.029   494  4422 E ActivityManager:   8% 3150/com.google.android.webview:sandboxed_process0:org.chromium.content.app.Sand: 6.5% user + 1.4% kernel / faults: 1161 minor 8 major
+12-26 20:08:24.029   494  4422 E ActivityManager:   75% 3099/cl.bronces.tv: 3.7% user + 71% kernel
+12-26 20:08:24.029   494  4422 E ActivityManager:   7.1% 3150/com.google.android.webview:sandboxed_process0:org.chromium.content.app.Sand: 7.1% user + 0% kernel
+12-26 20:08:24.035   494  4422 E ActivityManager: App ANR on incremental package cl.bronces.tv which is 100% loaded.
+12-26 20:08:24.037   494  4422 D ActivityManager: Completed ANR of cl.bronces.tv in 5669ms, latency 0ms
+12-26 20:08:24.044   494   524 W ActivityTaskManager:   Force finishing activity cl.bronces.tv/.MainActivity
+12-26 20:08:25.978   494   596 W InputDispatcher: Window b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is unresponsive: b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5079ms for KeyEvent
+12-26 20:08:25.979   494   596 W InputDispatcher: Canceling events for b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) because it is unresponsive
+12-26 20:08:28.560   494   524 I ActivityManager: Killing 3099:cl.bronces.tv/u0a80 (adj 0): user request after error
+12-26 20:08:28.562   494   596 I WindowManager: ANR in cl.bronces.tv/cl.bronces.tv.MainActivity. Reason:b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5079ms for KeyEvent
+12-26 20:08:28.585   494   526 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{3ab2d3d u0 cl.bronces.tv/.MainActivity t5 f}}
+12-26 20:08:28.590   494   596 I InputDispatcher: b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) spent 7690ms processing KeyEvent
+12-26 20:08:28.614   494  4474 I ActivityManager: App already killed by AM skipping ANR: com.android.server.am.ProcessErrorStateRecord@d9f8cd8 Input dispatching timed out (b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (server) is not responding. Waited 5079ms for KeyEvent)
+12-26 20:08:28.614   494  4474 D ActivityManager: Completed ANR of cl.bronces.tv in 0ms, latency 25ms
+12-26 20:08:28.655   494  3907 I WindowManager: WIN DEATH: Window{b6e88b7 u0 cl.bronces.tv/cl.bronces.tv.MainActivity}
+12-26 20:08:28.655   494  3907 W InputManager-JNI: Input channel object 'b6e88b7 cl.bronces.tv/cl.bronces.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 20:08:28.655  2481  2481 D cr_CastToNative: [NativeApplicationObserver.java:246] audio session stop cl.bronces.tv
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:application_manager_impl.cc(1784)] App stopping: AndroidNativeApp (Misión: Los Bronces), session_id=24f5c240-e691-49b6-8b3f-542537e9fe7a
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:application_manager_impl.cc(1789)] App stopped: AndroidNativeApp (Misión: Los Bronces), session_id=24f5c240-e691-49b6-8b3f-542537e9fe7a
+12-26 20:08:28.659  2481  2481 E chromium: [2481:2481:ERROR:cast_web_service.cc(234)] Failed to erase session: 24f5c240-e691-49b6-8b3f-542537e9fe7a
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:resource_manager_impl.cc(245)] All resources released for app AndroidNativeApp (Misión: Los Bronces), session_id=24f5c240-e691-49b6-8b3f-542537e9fe7a
+12-26 20:08:28.659  2481  2481 E chromium: [2481:2481:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+12-26 20:08:28.659  2481  2481 E chromium: [2481:2481:ERROR:cast_metrics_helper.cc(130)] No start time for app: app_id=E8C28D3C
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:auto_volume.cc(515)] No current app anymore
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:application_manager_impl.cc(2070)] Focusing foreground application: session=3e3b4710-bc3e-4c53-8818-6c745e278964
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:api_reboot_idle_checker.cc(104)] active_activities count=0
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:media_classifier_manager.cc(159)] app_id: E8C28D3C, is_spoken_word_app: 0
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:media_classifier_manager.cc(169)] app_id: E8C28D3C, is_movie_app: 0
+12-26 20:08:28.659  2481  2481 I chromium: [2481:2481:INFO:cast_session_manager_impl.cc(850)] Sending 0 media sessions. (from:OnCurrentAppChanged@chromecast/internal/receiver/cast_session/cast_session_manager_impl.cc:782)
+12-26 20:08:28.660  2481  2481 W chromium: [2481:2481:WARNING:media_control_handler.cc(59)] Unknown player state: 
+12-26 20:08:28.660  2481  2481 W chromium: [2481:2481:WARNING:media_control_handler.cc(59)] Unknown player state: 
+12-26 20:08:28.660  2481  2481 I chromium: [2481:2481:INFO:application_message_handler.cc(853)] Cast V2 IPC closed: app_id=AndroidNativeApp
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.7): CastV2.Connection.Connect.In
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.8): CastV2.Connection.Connect.In
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.9): CastV2.Connection.Connect.In
+12-26 20:08:28.679  2481  2567 E chromium: [2481:2567:ERROR:v2_transport.cc(1021)] Invalid connection: 24f5c240-e691-49b6-8b3f-542537e9fe7a:local-client.3:mediacontrol-0
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.3): CastV2.Connection.Close.Out
+12-26 20:08:28.679  2481  2567 E chromium: [2481:2567:ERROR:v2_transport.cc(1021)] Invalid connection: 24f5c240-e691-49b6-8b3f-542537e9fe7a:local-client.4:mediacontrol-0
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.4): CastV2.Connection.Close.Out
+12-26 20:08:28.679  2481  2567 E chromium: [2481:2567:ERROR:v2_transport.cc(1021)] Invalid connection: 24f5c240-e691-49b6-8b3f-542537e9fe7a:local-client.5:mediacontrol-0
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.5): CastV2.Connection.Close.Out
+12-26 20:08:28.679  2481  2567 E chromium: [2481:2567:ERROR:v2_transport.cc(1021)] Invalid connection: 24f5c240-e691-49b6-8b3f-542537e9fe7a:local-client.6:mediacontrol-0
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.6): CastV2.Connection.Close.Out
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:v2_transport.cc(451)] Removed Cast V2 endpoint: id=24f5c240-e691-49b6-8b3f-542537e9fe7a
+12-26 20:08:28.679  2481  2567 I chromium: [2481:2567:INFO:v2_transport.cc(1215)] Heartbeat for V2TransportImpl stopping
+12-26 20:08:28.686  2481  2566 I chromium: [2481:2566:INFO:mdns_cast_service.cc(759)] Device discovery state is idle
+12-26 20:08:28.744   494  2369 W ActivityManager: Exception when unbinding service cl.bronces.tv/org.chromium.content.app.SandboxedProcessService0:0
+12-26 20:08:28.747   494  2369 I ActivityManager: Killing 3150:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a80i0 (adj 900): isolated not needed
+12-26 20:08:30.691  2481  2566 I chromium: [2481:2566:INFO:mdns_app_filter.cc(1768)] MdnsAppFilter: Done announcing.
