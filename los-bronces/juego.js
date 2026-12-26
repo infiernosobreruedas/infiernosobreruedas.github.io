@@ -500,7 +500,8 @@ function entrar() { modo = 'juego'; try { const r = document.documentElement; if
 function pausa() { if (modo !== 'juego') return; modo = 'pausa'; VOZ.pausa(); PIE.suelta(); if (document.pointerLockElement) document.exitPointerLock(); $('ay1').hidden = pie_(); $('ay2').hidden = !pie_(); $('bS').textContent = SON.activo ? 'Sonido: sí' : 'Sonido: no'; ver('pausa'); }
 function seguir() { ver(null); modo = 'juego'; VOZ.sigue(); }
 const cli = (id, f) => $(id).addEventListener('click', () => { SON.iniciar(); SON.boton(); f(); });
-cli('b1', () => { modo = 'llamada'; ver('llamada'); VOZ.lista([1]); }); cli('b2', () => jugar()); cli('bL', () => { li = 0; $('vid').preload = 'auto'; $('vid').load(); modo = 'cochera'; ver('cochera'); linea(); }); cli('bC', () => { if (++li < LIN.length) linea(); else destapa(); }); cli('bVi', () => trasV());
+cli('b1', () => { $('vid').preload = 'auto'; $('vid').load(); modo = 'llamada'; ver('llamada'); VOZ.lista([1]); }); cli('b2', () => jugar()); cli('bL', () => destapa()); // de la llamada directo al video de la cochera
+ cli('bC', () => { if (++li < LIN.length) linea(); else destapa(); }); cli('bVi', () => trasV());
 $('vid').addEventListener('ended', () => trasV()); $('vid').addEventListener('error', () => trasV()); document.addEventListener('visibilitychange', () => { if (modo === 'video') { if (document.hidden) $('vid').pause(); else $('vid').play().catch(trasV); } });
 let lado = 'izquierda'; try { lado = localStorage.getItem('mapocho-armas') === 'derecha' ? 'derecha' : 'izquierda'; } catch (_) { }
 const ponLado = () => { document.body.classList.toggle('izq', lado === 'izquierda'); $('bAr').textContent = $('bAr2').textContent = 'Armas: ' + lado; }; ponLado();
