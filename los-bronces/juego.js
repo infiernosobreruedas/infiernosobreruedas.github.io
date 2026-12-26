@@ -465,7 +465,10 @@ const atras = () => { const v = !$('ajustes').hidden || !$('datos').hidden; if (
 addEventListener('keydown', e => { if (modo === 'juego') return; const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (d && botones().length) { document.body.classList.add('sinT'); mueve(...d); e.preventDefault(); } else if (/^(Escape|GoBack|BrowserBack)$/.test(e.key) && atras()) e.preventDefault(); });
 function ver(id) { VOZ.para(); if (id === 'menu') candados(); if (id === 'muerto') VOZ.lista([95]); if (id === 'ganaste') registra('rL'); if (id === 'fin') registra('fL'); if (id && document.body.classList.contains('jugando')) verT = performance.now(); for (const p of document.querySelectorAll('.pan')) p.hidden = p.id !== id; document.body.classList.toggle('jugando', !id); const b = id && $(id).querySelector('.pri'); if (b) b.focus({ preventScroll: true }); }
 const LIN = [['Richard', '«Lo construí para que nadie pudiera detenerme. Pero ahora quiero que lo uses tú».'], ['Riley', '«Papá… ¿qué clase de automóvil construiste?»'], ['Richard', '«Uno que ellos no quieren que salga de esa cochera».'], ['Riley', '«Papá… ¿qué demonios construiste?»']]; let li = 0;
-function linea() { const l = LIN[li]; $('cN').textContent = l[0]; $('cX').textContent = l[1]; VOZ.di(l[1]); $('bC').textContent = li < LIN.length - 1 ? 'Siguiente' : 'Encender el PHANTOM'; }
+let tV = 0; // video: Riley destapa el PHANTOM
+function destapa() { const v = $('vid'); if (v.error) return jugar(); modo = 'video'; ver('video'); v.muted = !SON.activo; try { v.currentTime = 0; } catch (_) { } v.play().catch(trasV); clearTimeout(tV); tV = setTimeout(() => { if (v.currentTime < .05) trasV(); }, 6000); }
+function trasV() { if (modo !== 'video') return; clearTimeout(tV); modo = 'cochera'; $('vid').pause(); jugar(); }
+function linea() { const l = LIN[li]; $('cN').textContent = l[0]; $('cX').textContent = l[1]; VOZ.di(l[1]); $('bC').textContent = li < LIN.length - 1 ? 'Siguiente' : 'Destapar el PHANTOM'; }
 function jugar6(d) { // tres partes: caverna, ruta y compuertas
   mision = 6; parte = d ? d.parte : 1; if (!d) T6 = { cam: 0, age: 0, zo: 0, gu: 0, t: 0, hp: 100 }; if (!T6) T6 = { cam: 0, age: 0, zo: 0, gu: 0, t: 0, hp: 100 };
   if (parte === 2) { E.setTema(2); clase(); ver(null); nuevo(d && d.p); entrar(); if (intro > 0) { document.querySelector('#cine b').textContent = ''; document.body.classList.add('cine'); } $('lugar').textContent = 'Compuertas'; return; }
@@ -497,7 +500,8 @@ function entrar() { modo = 'juego'; try { const r = document.documentElement; if
 function pausa() { if (modo !== 'juego') return; modo = 'pausa'; VOZ.pausa(); PIE.suelta(); if (document.pointerLockElement) document.exitPointerLock(); $('ay1').hidden = pie_(); $('ay2').hidden = !pie_(); $('bS').textContent = SON.activo ? 'Sonido: sí' : 'Sonido: no'; ver('pausa'); }
 function seguir() { ver(null); modo = 'juego'; VOZ.sigue(); }
 const cli = (id, f) => $(id).addEventListener('click', () => { SON.iniciar(); SON.boton(); f(); });
-cli('b1', () => { modo = 'llamada'; ver('llamada'); VOZ.lista([1]); }); cli('b2', () => jugar()); cli('bL', () => { li = 0; modo = 'cochera'; ver('cochera'); linea(); }); cli('bC', () => { if (++li < LIN.length) linea(); else jugar(); });
+cli('b1', () => { modo = 'llamada'; ver('llamada'); VOZ.lista([1]); }); cli('b2', () => jugar()); cli('bL', () => { li = 0; $('vid').preload = 'auto'; $('vid').load(); modo = 'cochera'; ver('cochera'); linea(); }); cli('bC', () => { if (++li < LIN.length) linea(); else destapa(); }); cli('bVi', () => trasV());
+$('vid').addEventListener('ended', () => trasV()); $('vid').addEventListener('error', () => trasV()); document.addEventListener('visibilitychange', () => { if (modo === 'video') { if (document.hidden) $('vid').pause(); else $('vid').play().catch(trasV); } });
 let lado = 'izquierda'; try { lado = localStorage.getItem('mapocho-armas') === 'derecha' ? 'derecha' : 'izquierda'; } catch (_) { }
 const ponLado = () => { document.body.classList.toggle('izq', lado === 'izquierda'); $('bAr').textContent = $('bAr2').textContent = 'Armas: ' + lado; }; ponLado();
 cli('bAr', () => { lado = lado === 'izquierda' ? 'derecha' : 'izquierda'; try { localStorage.setItem('mapocho-armas', lado); } catch (_) { } ponLado(); });
@@ -512,7 +516,7 @@ function menu() { mision = 1; E.setTema(0); clase(); nuevo(); modo = 'menu'; ver
 // ---------- ciclo
 let ult = 0, acu = 0, cua = 0, tf = 0;
 function ciclo(n) {
-  requestAnimationFrame(ciclo); const dr = Math.min(.05, (n - ult) / 1000 || .016); ult = n; mando(); if (modo === 'pausa' || modo === 'carga' || modo === 'menu' || modo === 'llamada' || modo === 'cochera') { SON.cuadro(0, 0, 999, modo === 'pausa' || modo === 'carga' ? 0 : .5, false); return; }
+  requestAnimationFrame(ciclo); const dr = Math.min(.05, (n - ult) / 1000 || .016); ult = n; mando(); if (modo === 'pausa' || modo === 'carga' || modo === 'menu' || modo === 'llamada' || modo === 'video' || modo === 'cochera') { SON.cuadro(0, 0, 999, modo === 'pausa' || modo === 'video' || modo === 'carga' ? 0 : .5, false); return; }
   lento += (1 - lento) * Math.min(1, dr * 1.6); if (pie_()) { if (modo !== 'doc') { let d = modo === 'muerto' ? dr * .6 : dr; while (d > 1e-5) { const q = Math.min(d, 1 / 50); if (modo !== 'doc') { PIE.sim(q); hablar(q); } d -= q; } } PIE.dibujar(dr, W, H); PIE.tablero(W, H, mp, br); SON.cuadro(0, 0, 999, modo === 'juego' ? PIE.nivel : .4, false); medir(dr); return; } let d = dr * (modo === 'muerto' ? .5 : lento > .97 ? 1 : lento); while (d > 1e-5) { const q = Math.min(d, 1 / 50); sim(q); d -= q; }
   dibujar(dr); tablero(); SON.cuadro(pl.v, pl.turbo, heli ? Math.abs(heli.z - pl.z) : 999, modo === 'juego' ? (fase === 0 ? .6 : fase === 4 && mision === 1 ? .7 : 2) : .4, modo === 'juego');
   medir(dr);
