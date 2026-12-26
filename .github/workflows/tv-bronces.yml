@@ -26,7 +26,7 @@ jobs:
           $B/apksigner sign --ks o/p.jks --ks-pass pass:prueba1 --out o/prueba.apk o/sin-firma.apk
       - name: Probar en una TV simulada
         continue-on-error: true
-        timeout-minutes: 22
+        timeout-minutes: 12
         run: |
           set +e +o pipefail; sudo chmod 666 /dev/kvm; exec > >(tee salida/prueba.txt) 2>&1
           export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME; S=$ANDROID_HOME; I="system-images;android-31;android-tv;x86"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
@@ -37,8 +37,9 @@ jobs:
           $A install -r tv-bronces/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.bronces.tv -c android.intent.category.LEANBACK_LAUNCHER 1
           foto(){ $A exec-out screencap -p > salida/$1.png; }
           k(){ $A shell input keyevent $1; }
-          sleep 75; foto 1-menu; k 20; sleep 3; foto 2-abajo; k 19; sleep 3; k 23; sleep 8; foto 3-llamada; k 23; sleep 9; foto 4-video; k 23; sleep 25; foto 5-auto; k 22; sleep 4; k 4; sleep 5; foto 6-pausa; k 4; sleep 8; foto 7-sigue; k 4; sleep 4; k 4; sleep 2
+          sleep 75; foto 1-menu; k 20; sleep 3; foto 2-abajo; k 23; sleep 30; foto 3-auto; k 22; k 22; sleep 3; k 4; sleep 5; foto 4-pausa; k 4; sleep 8; foto 5-sigue; k 4; sleep 3
           $A shell dumpsys package com.google.android.webview | grep -m1 versionName > salida/log.txt; $A logcat -d | grep -iE "cl.bronces|chromium|AndroidRuntime" | tail -80 >> salida/log.txt
+          $A shell am force-stop cl.bronces.tv; $A shell monkey -p cl.bronces.tv -c android.intent.category.LEANBACK_LAUNCHER 1; sleep 45; k 23; sleep 8; foto 6-llamada; k 23; sleep 6; timeout 30 $A exec-out screencap -p > salida/7-video.png; sleep 12; timeout 30 $A exec-out screencap -p > salida/8-despues.png
       - name: Guardar resultado
         if: always()
         run: |
