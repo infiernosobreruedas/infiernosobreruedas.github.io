@@ -1,0 +1,24 @@
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+12-27 00:36:40.767  2524  2524 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 694 ms
+Starting: Intent { cmp=cl.bronces.tv/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: cl.bronces.tv/.MainActivity
+TotalTime: 2756
+WaitTime: 2764
+Complete
+Starting: Intent { cmp=cl.bronces.tv/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: cl.bronces.tv/.MainActivity
+TotalTime: 1568
+WaitTime: 1572
+Complete
