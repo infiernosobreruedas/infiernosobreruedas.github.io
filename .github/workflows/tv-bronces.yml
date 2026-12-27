@@ -1,4 +1,4 @@
-name: App Los Bronces para Android TV
+name: App Los Bronces
 on:
   push:
     paths: ['tv-bronces/**', '.github/workflows/tv-bronces.yml']
@@ -24,22 +24,23 @@ jobs:
           mkdir -p ../salida; cp o/sin-firma.apk ../salida/; cp $B/lib/apksigner.jar ../salida/
           keytool -genkeypair -keystore o/p.jks -storepass prueba1 -keypass prueba1 -alias p -dname CN=prueba -keyalg RSA -validity 30
           $B/apksigner sign --ks o/p.jks --ks-pass pass:prueba1 --out o/prueba.apk o/sin-firma.apk
-      - name: Probar en una TV simulada
+      - name: Probar en un celular simulado
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: |
           set +e +o pipefail; sudo chmod 666 /dev/kvm; exec > >(tee salida/prueba.txt) 2>&1
-          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME; S=$ANDROID_HOME; I="system-images;android-31;android-tv;x86"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
-          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "$I" -d tv_1080p
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME; S=$ANDROID_HOME; I="system-images;android-34;google_apis;x86_64"; yes | $S/cmdline-tools/latest/bin/sdkmanager "$I" emulator platform-tools >/dev/null
+          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "$I" -d pixel_6
           mkdir -p ~/.android; [ -f ~/.android/adbkey ] || $S/platform-tools/adb keygen ~/.android/adbkey; $S/platform-tools/adb start-server
           $S/emulator/emulator -avd tv -skip-adb-auth -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -memory 3072 >emu.log 2>&1 &
           A=$S/platform-tools/adb; timeout 240 $A wait-for-device || { cat emu.log; exit 0; }; for i in $(seq 90); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 20
-          $A install -r tv-bronces/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.bronces.tv -c android.intent.category.LEANBACK_LAUNCHER 1
+          $A install -r tv-bronces/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.bronces.tv -c android.intent.category.LAUNCHER 1
           foto(){ $A exec-out screencap -p > salida/$1.png; }
           k(){ $A shell input keyevent $1; }
-          sleep 75; foto 1-menu; k 20; sleep 3; foto 2-abajo; k 23; sleep 30; foto 3-auto; k 22; k 22; sleep 3; k 4; sleep 5; foto 4-pausa; k 4; sleep 8; foto 5-sigue; k 4; sleep 3
+          t(){ $A shell input tap $1 $2; }
+          sleep 80; foto 1-menu; t 320 330; sleep 30; foto 2-auto; $A shell input swipe 200 860 200 860 1500; sleep 2; k 4; sleep 4; foto 3-pausa; k 4; sleep 4; foto 4-sigue
           $A shell dumpsys package com.google.android.webview | grep -m1 versionName > salida/log.txt; $A logcat -d | grep -iE "cl.bronces|chromium|AndroidRuntime" | tail -80 >> salida/log.txt
-          $A shell am force-stop cl.bronces.tv; $A shell monkey -p cl.bronces.tv -c android.intent.category.LEANBACK_LAUNCHER 1; sleep 45; k 23; sleep 8; foto 6-llamada; k 23; sleep 6; timeout 30 $A exec-out screencap -p > salida/7-video.png; sleep 12; timeout 30 $A exec-out screencap -p > salida/8-despues.png
+          $A shell am force-stop cl.bronces.tv; $A shell svc wifi disable; $A shell svc data disable; sleep 3; $A shell monkey -p cl.bronces.tv -c android.intent.category.LAUNCHER 1; sleep 15; foto 5-sin-internet; $A shell svc wifi enable; $A shell svc data enable; sleep 12; t 1200 540; sleep 45; foto 6-vuelve; t 300 240; sleep 6; foto 7-llamada; t 2150 960; sleep 6; timeout 30 $A exec-out screencap -p > salida/8-video.png
       - name: Guardar resultado
         if: always()
         run: |

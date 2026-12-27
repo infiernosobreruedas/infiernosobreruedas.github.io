@@ -2,9 +2,13 @@ package cl.bronces.tv;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.UiModeManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.hardware.input.InputManager;
+import android.media.AudioManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.InputDevice;
@@ -23,13 +27,13 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.Locale;
 
-/** Abre el juego a pantalla completa y le pasa los botones del control remoto y del joystick. */
+/** Abre el juego a pantalla completa, en el celular o en la TV, y le pasa los botones del control remoto y del joystick. */
 public class MainActivity extends Activity implements InputManager.InputDeviceListener {
-    static final String SITIO = "infiernosobreruedas.github.io", URL = "https://" + SITIO + "/los-bronces/?tv=1";
+    static final String SITIO = "infiernosobreruedas.github.io", URL = "https://" + SITIO + "/los-bronces/";
     private FrameLayout caja;
     private WebView web;
     private TextView aviso;
-    private boolean listo, falla;
+    private boolean listo, falla, tele;
     private final float[] ejes = new float[4], botones = new float[17], hat = new float[4];
     private int joy = -1;
     private String ultimo = "";
@@ -37,12 +41,21 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        UiModeManager um = (UiModeManager) getSystemService(UI_MODE_SERVICE);
+        tele = um != null && um.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION || getPackageManager().hasSystemFeature("android.software.leanback");
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         caja = new FrameLayout(this);
         caja.setBackgroundColor(Color.BLACK);
         aviso = new TextView(this);
         aviso.setTextColor(Color.WHITE);
         aviso.setTextSize(24);
         aviso.setGravity(Gravity.CENTER);
+        aviso.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (falla) carga(); } });
         setContentView(caja);
         crea();
         ((InputManager) getSystemService(INPUT_SERVICE)).registerInputDeviceListener(this, null);
@@ -96,17 +109,18 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
         aviso.setText("Cargando Misión: Los Bronces…");
         aviso.setVisibility(View.VISIBLE);
         aviso.setBackgroundColor(Color.BLACK);
-        web.loadUrl(URL);
+        web.loadUrl(URL + (tele ? "?tv=1" : "?app=1"));
     }
 
     private void error() {
         falla = true;
         listo = false;
-        aviso.setText("No hay conexión a internet.\n\nRevisa el wifi de la TV y aprieta OK para intentar de nuevo.");
+        aviso.setText(tele ? "No hay conexión a internet.\n\nRevisa el wifi de la TV y aprieta OK para intentar de nuevo." : "No hay conexión a internet.\n\nRevisa el wifi o los datos y toca la pantalla para intentar de nuevo.");
         aviso.setVisibility(View.VISIBLE);
     }
 
     private final class Puente {
+        @JavascriptInterface public boolean tele() { return tele; }
         @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finish(); } }); }
     }
 
@@ -220,7 +234,11 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
     @Override protected void onResume() {
         super.onResume();
         if (web != null) { web.onResume(); web.requestFocus(); }
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+        completa();
+    }
+    @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) completa(); }
+    private void completa() {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
     @Override protected void onDestroy() {
         ((InputManager) getSystemService(INPUT_SERVICE)).unregisterInputDeviceListener(this);
