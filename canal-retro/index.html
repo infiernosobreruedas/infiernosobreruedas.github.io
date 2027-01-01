@@ -54,7 +54,7 @@ body{background:#2a1626;color:#f8ead2;font:400 .3rem "Fira Sans",sans-serif;over
 <div id="start"><div class="t">Canal Retro</div><span class="bars"></span><div id="msg">Cargando…</div></div>
 <script>
 // PARA AGREGAR VIDEOS: [id de YouTube, artista, canción, año]
-var APP=window.CANAL||null; // dentro de la app de TV los videos se abren en SmartTube
+var APP=window.CANAL||null,SMART=APP&&!APP.version; // SMART: app 1.0, que abre SmartTube. Desde la 1.1 reproduce aqui.
 var CANALES=[
  {n:'Años 80',v:[
   ['djV11Xbc914','a-ha','Take On Me',1985],
@@ -112,8 +112,9 @@ function pon(p){
 function mueve(d){if(andando)pon(busca(pos+d,d))}
 function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}CANALES[canal].v.forEach(function(v){delete malos[v[0]]});pos=0;pinta();pon(busca(0,1))}
 function grande(on){
- if(APP){if(on)APP.abrir(colas[canal].slice(pos).concat(colas[canal].slice(0,pos)).map(function(v){return v[0]}).join(','));return}
+ if(SMART){if(on)APP.abrir(colas[canal].slice(pos).concat(colas[canal].slice(0,pos)).map(function(v){return v[0]}).join(','));return}
  B.classList.toggle('full',on);ajusta();if(on)info();
+ if(APP)return;
  try{if(on){var f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){var p=f.call(R);if(p&&p.catch)p.catch(function(){})}}
  else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
 }
@@ -138,7 +139,7 @@ document.addEventListener('keydown',function(e){
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'){a.blur();window.focus()}},1500)});
 window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,disablekb:1,iv_load_policy:3,origin:location.origin},
- events:{onReady:function(){listo=true;ajusta();$('msg').textContent='Pulsa OK para empezar'},
+ events:{onReady:function(){listo=true;ajusta();$('msg').textContent='Pulsa OK para empezar';if(APP)empieza()},
   onStateChange:function(e){if(andando&&e.data===0)mueve(1)},
   onError:function(e){
    if(!andando)return;var t=turno,id=colas[canal][pos][0],real='';
@@ -148,7 +149,10 @@ window.onYouTubeIframeAPIReady=function(){
 };
 pinta();
 window.canalTecla=function(k){document.dispatchEvent(new KeyboardEvent('keydown',{key:k,cancelable:true}))};
-if(APP){var st=$('stage');st.style.backgroundSize='cover';st.style.backgroundPosition='center';$('yt').style.display='none';
+window.canalAtras=function(){if(!B.classList.contains('full'))return false;grande(false);return true};
+window.canalPausa=function(){if(andando&&player&&player.pauseVideo)player.pauseVideo()};
+if(APP&&!SMART){var ay=document.createElement('div');ay.textContent='Mantén OK: puntero';ay.style.cssText='padding:.15rem .1rem;font-size:.28rem;color:#dcc0c9';$('bar').appendChild(ay)}
+if(SMART){var st=$('stage');st.style.backgroundSize='cover';st.style.backgroundPosition='center';$('yt').style.display='none';
  player={loadVideoById:function(id){st.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)'}};
  $('bl').style.display='none';$('bf').textContent='OK Ver en SmartTube';listo=true;empieza()}
 else if(location.protocol==='file:')$('msg').textContent='Esta página funciona solo publicada en internet. Súbela a Netlify y ábrela desde ahí.';

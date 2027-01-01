@@ -36,7 +36,8 @@ jobs:
           A=$S/platform-tools/adb; timeout 240 $A wait-for-device || { cat emu.log; exit 0; }; for i in $(seq 90); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 20
           $A install -r tv-canal/o/prueba.apk; $A logcat -c; $A shell monkey -p cl.canalretro.tv -c android.intent.category.LEANBACK_LAUNCHER 1
           foto(){ $A exec-out screencap -p > salida/$1.png; }
-          sleep 45; foto 1-guia; $A shell input keyevent 20; sleep 4; foto 2-abajo; $A shell input keyevent 22; sleep 4; foto 3-derecha; $A shell input keyevent 23; sleep 6; foto 4-ok; $A shell input keyevent 4; sleep 3; foto 5-atras
+          k(){ $A shell input keyevent $1; }
+          sleep 50; foto 1-guia; k 20; sleep 2; k 20; sleep 12; foto 2-canal3; k 23; sleep 3; foto 3-completa; sleep 8; foto 4-sin-franja; k 4; sleep 3; foto 5-vuelve; $A shell input keyevent --longpress 23; sleep 1; for i in 1 2 3 4 5 6; do k 22; done; foto 6-puntero; k 4; sleep 2; $A shell dumpsys activity activities | grep -m1 -i resumed > salida/abierta.txt; k 4; sleep 3; $A shell dumpsys activity activities | grep -m1 -i resumed >> salida/abierta.txt
           $A logcat -d | grep -iE "CANAL|cl.canalretro|chromium|AndroidRuntime" | tail -80 > salida/log.txt
       - name: Guardar resultado
         if: always()
