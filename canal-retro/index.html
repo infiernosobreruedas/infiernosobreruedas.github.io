@@ -54,6 +54,7 @@ body{background:#2a1626;color:#f8ead2;font:400 .3rem "Fira Sans",sans-serif;over
 <div id="start"><div class="t">Canal Retro</div><span class="bars"></span><div id="msg">Cargando…</div></div>
 <script>
 // PARA AGREGAR VIDEOS: [id de YouTube, artista, canción, año]
+var APP=window.CANAL||null; // dentro de la app de TV los videos se abren en SmartTube
 var CANALES=[
  {n:'Años 80',v:[
   ['djV11Xbc914','a-ha','Take On Me',1985],
@@ -111,6 +112,7 @@ function pon(p){
 function mueve(d){if(andando)pon(busca(pos+d,d))}
 function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}CANALES[canal].v.forEach(function(v){delete malos[v[0]]});pos=0;pinta();pon(busca(0,1))}
 function grande(on){
+ if(APP){if(on)APP.abrir(colas[canal].slice(pos).concat(colas[canal].slice(0,pos)).map(function(v){return v[0]}).join(','));return}
  B.classList.toggle('full',on);ajusta();if(on)info();
  try{if(on){var f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){var p=f.call(R);if(p&&p.catch)p.catch(function(){})}}
  else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
@@ -145,6 +147,10 @@ window.onYouTubeIframeAPIReady=function(){
    fallo=e.data;malos[id]=1;setTimeout(function(){if(t===turno)pon(busca(pos+1,1))},800)}}});
 };
 pinta();
-if(location.protocol==='file:')$('msg').textContent='Esta página funciona solo publicada en internet. Súbela a Netlify y ábrela desde ahí.';
+window.canalTecla=function(k){document.dispatchEvent(new KeyboardEvent('keydown',{key:k,cancelable:true}))};
+if(APP){var st=$('stage');st.style.backgroundSize='cover';st.style.backgroundPosition='center';$('yt').style.display='none';
+ player={loadVideoById:function(id){st.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)'}};
+ $('bl').style.display='none';$('bf').textContent='OK Ver en SmartTube';listo=true;empieza()}
+else if(location.protocol==='file:')$('msg').textContent='Esta página funciona solo publicada en internet. Súbela a Netlify y ábrela desde ahí.';
 else{var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){$('msg').textContent='No se pudo conectar con YouTube. Revisa el internet y vuelve a cargar.'};document.head.appendChild(s)}
 </script></body></html>
