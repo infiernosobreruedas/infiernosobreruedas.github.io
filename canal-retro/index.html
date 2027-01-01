@@ -13,7 +13,7 @@ body{background:#2a1626;color:#f8ead2;font:400 .3rem "Fira Sans",sans-serif;over
 #logo{position:absolute;left:.8rem;top:.54rem;font-size:.54rem;line-height:1;text-transform:uppercase;display:flex;align-items:center}
 .bars{display:flex;height:.46rem;margin-right:.2rem}.bars i{width:.13rem}
 #clock{position:absolute;right:.8rem;top:.6rem;font-size:.36rem}
-#stage{position:absolute;left:.8rem;top:1.5rem;width:11.2rem;height:6.3rem;background:#000}
+#stage{position:absolute;left:.8rem;top:1.5rem;width:11.2rem;height:6.3rem;background:#000;overflow:hidden}
 #stage iframe,#yt{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
 #now{position:absolute;left:.8rem;top:8.02rem;width:11.2rem}
 #song{font-size:.6rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -40,14 +40,14 @@ body{background:#2a1626;color:#f8ead2;font:400 .3rem "Fira Sans",sans-serif;over
  body{overflow:auto}#app{width:100%;height:auto;padding:.5rem}
  #logo,#clock,#stage,#now,#list,#bar{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%}
  #clock{display:none}#stage{height:0;padding-bottom:56.25%;margin:.5rem 0}.full #stage{position:fixed;margin:0;padding:0}
- #bar{margin:.5rem 0;justify-content:space-between}.b{margin:0}#now{margin-bottom:.2rem}
+ #bar{margin:.5rem 0;justify-content:space-between}.b{margin:0}#bl{display:none}#now{margin-bottom:.2rem}
 }
 </style></head><body>
 <div id="app">
  <div id="logo" class="t"><span class="bars"></span>Canal Retro</div><div id="clock"></div>
  <div id="stage"><div id="yt"></div></div>
  <div id="now"><div id="song" class="t"></div><div id="artist"></div></div>
- <div id="bar"><div class="b" id="bp">◀ Anterior</div><div class="b" id="bn">Siguiente ▶</div><div class="b" id="bf">OK Pantalla completa</div></div>
+ <div id="bar"><div class="b" id="bp">◀ Anterior</div><div class="b" id="bn">Siguiente ▶</div><div class="b" id="bf">OK Pantalla completa</div><div class="b" id="bl"></div></div>
  <div id="list"><div id="chs"></div><div id="next"></div></div>
 </div>
 <div id="strip"><div id="sn" class="t"></div><div><div id="ss" class="t"></div><div id="sa" style="font-size:.34rem"></div></div><div id="sx"></div></div>
@@ -77,7 +77,13 @@ var CANALES=[
 ];
 function $(i){return document.getElementById(i)}
 var R=document.documentElement,B=document.body,player,listo=false,andando=false,canal=0,pos=0,malos={},turno=0,fallo=0,tInfo,colas;
-function escala(){var w=window.innerWidth,h=window.innerHeight;R.style.fontSize=(h>w?w/9:Math.min(w/19.2,h/10.8))+'px'}
+function escala(){var w=window.innerWidth,h=window.innerHeight;R.style.fontSize=(h>w?w/9:Math.min(w/19.2,h/10.8))+'px';ajusta()}
+// Video liviano: el reproductor se crea pequeño y se agranda, para que YouTube elija menos calidad.
+var liviano=true;try{liviano=localStorage.getItem('liviano')!=='no'}catch(e){}
+function ajusta(){var f=$('yt'),c=$('stage'),w=c.clientWidth,h=c.clientHeight;if(!f||!w||!h)return;
+ if(liviano&&window.innerWidth>window.innerHeight){var k=w/480;f.style.width='480px';f.style.height=(h/k)+'px';f.style.transformOrigin='0 0';f.style.transform='scale('+k+')'}
+ else{f.style.width='100%';f.style.height='100%';f.style.transform='none'}
+ $('bl').textContent='Video liviano: '+(liviano?'sí':'no')}
 window.addEventListener('resize',escala);escala();
 [].forEach.call(document.querySelectorAll('.bars'),function(e){['#f8ead2','#f2c14e','#4fa3a5','#e9724c','#b8405e'].forEach(function(c){var i=document.createElement('i');i.style.background=c;e.appendChild(i)})});
 function reloj(){var d=new Date();$('clock').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}reloj();setInterval(reloj,10000);
@@ -105,13 +111,13 @@ function pon(p){
 function mueve(d){if(andando)pon(busca(pos+d,d))}
 function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}CANALES[canal].v.forEach(function(v){delete malos[v[0]]});pos=0;pinta();pon(busca(0,1))}
 function grande(on){
- B.classList.toggle('full',on);if(on)info();
+ B.classList.toggle('full',on);ajusta();if(on)info();
  try{if(on){var f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){var p=f.call(R);if(p&&p.catch)p.catch(function(){})}}
  else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
 }
-document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)B.classList.remove('full')});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)B.classList.remove('full');ajusta()});
 function empieza(){if(!listo||andando)return;andando=true;$('start').style.display='none';pon(busca(0,1))}
-$('start').onclick=empieza;$('bp').onclick=function(){mueve(-1)};$('bn').onclick=function(){mueve(1)};$('bf').onclick=function(){grande(true)};
+$('start').onclick=empieza;$('bp').onclick=function(){mueve(-1)};$('bn').onclick=function(){mueve(1)};$('bf').onclick=function(){grande(true)};$('bl').onclick=function(){liviano=!liviano;try{localStorage.setItem('liviano',liviano?'si':'no')}catch(e){}ajusta();if(andando)player.loadVideoById({videoId:colas[canal][pos][0],startSeconds:player.getCurrentTime()||0})};
 document.addEventListener('keydown',function(e){
  var k=e.key,c=e.keyCode,full=B.classList.contains('full');
  if(e.ctrlKey||e.altKey||e.metaKey)return;
@@ -130,7 +136,7 @@ document.addEventListener('keydown',function(e){
 window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'){a.blur();window.focus()}},1500)});
 window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,disablekb:1,iv_load_policy:3,origin:location.origin},
- events:{onReady:function(){listo=true;$('msg').textContent='Pulsa OK para empezar'},
+ events:{onReady:function(){listo=true;ajusta();$('msg').textContent='Pulsa OK para empezar'},
   onStateChange:function(e){if(andando&&e.data===0)mueve(1)},
   onError:function(e){
    if(!andando)return;var t=turno,id=colas[canal][pos][0],real='';
