@@ -1,0 +1,25 @@
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86
+01-01 15:08:09.167  2755  2755 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 250 ms
+  bash arg: -p
+  bash arg: cl.canalretro.tv
+  bash arg: -c
+  bash arg: android.intent.category.LEANBACK_LAUNCHER
+  bash arg: 1
+args: [-p, cl.canalretro.tv, -c, android.intent.category.LEANBACK_LAUNCHER, 1]
+ arg: "-p"
+ arg: "cl.canalretro.tv"
+ arg: "-c"
+ arg: "android.intent.category.LEANBACK_LAUNCHER"
+ arg: "1"
+data="cl.canalretro.tv"
+data="android.intent.category.LEANBACK_LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=49ms (0ms mobile, 0ms wifi, 49ms not connected)

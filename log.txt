@@ -1,0 +1,80 @@
+01-01 15:09:56.596  1158  4119 W chromium: [FTL:1158:4119:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:56.596  1158  4119 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+01-01 15:09:56.598  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:56.598  1158  4124 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+01-01 15:09:56.598  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:56.598  1158  4124 W chromium: "assistant.api.events.ConversationEvent" from publisher "ActivityManagerImpl"
+01-01 15:09:57.106  1158  4124 I katniss_interactor_UiActionExecutor: Foreground app = cl.canalretro.tv
+01-01 15:09:57.139  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:57.139  1158  4124 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+01-01 15:09:58.497  1158  4124 E chromium: [FTL:1158:4124:ERROR:action_processor.cc(537)] Module "feedback" tried to
+01-01 15:09:58.497  1158  4124 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+01-01 15:09:58.497  1158  4124 E chromium: by "android_feedback"
+01-01 15:09:58.497  1158  4124 W chromium: [FTL:1158:4124:WARNING:action_processor.cc(197)] Failed to find
+01-01 15:09:58.497  1158  4124 W chromium: |conversation_id| for |interaction_id|: 0
+01-01 15:09:58.497  1158  4124 W chromium: [FTL:1158:4124:WARNING:action_processor.cc(197)] Failed to find
+01-01 15:09:58.497  1158  4124 W chromium: |conversation_id| for |interaction_id|: 66
+01-01 15:09:58.498  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.498  1158  4124 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+01-01 15:09:58.498  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.498  1158  4124 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+01-01 15:09:58.498  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.498  1158  4124 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+01-01 15:09:58.506  1158  4130 W chromium: [FTL:1158:4130:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.506  1158  4130 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+01-01 15:09:58.506  1158  4130 W chromium: [FTL:1158:4130:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.506  1158  4130 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+01-01 15:09:58.564  1158  4119 W chromium: [FTL:1158:4119:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.564  1158  4119 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+01-01 15:09:58.589  1158  4119 W chromium: [FTL:1158:4119:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:58.589  1158  4119 W chromium: "assistant.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+01-01 15:09:59.017  1158  4124 I katniss_interactor_UiActionExecutor: Foreground app = cl.canalretro.tv
+01-01 15:09:59.033  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:59.033  1158  4124 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+01-01 15:09:59.041  1158  4119 W chromium: [FTL:1158:4119:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:59.041  1158  4119 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+01-01 15:09:59.235  1158  4119 W chromium: [FTL:1158:4119:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:59.235  1158  4119 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+01-01 15:09:59.572  1158  4124 E chromium: [FTL:1158:4124:ERROR:action_processor.cc(537)] Module "feedback" tried to
+01-01 15:09:59.572  1158  4124 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+01-01 15:09:59.572  1158  4124 E chromium: by "android_feedback"
+01-01 15:09:59.572  1158  4124 W chromium: [FTL:1158:4124:WARNING:publisher.cc(34)] No subscribers for event
+01-01 15:09:59.572  1158  4124 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+01-01 15:10:12.221  3113  3338 W chromium: [WARNING:sync_reader.cc(172)] ASR: No room in socket buffer.: Broken pipe (32)
+01-01 15:10:12.226   491  3436 I MediaFocusControl: abandonAudioFocus() from uid/pid 10080/3113 clientId=android.media.AudioManager@352bc66org.chromium.content.browser.AudioFocusDelegate@c857ba7
+01-01 15:10:12.232  2448  2448 D cr_CastToNative: [NativeApplicationObserver.java:246] audio session stop cl.canalretro.tv
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:application_manager_impl.cc(1784)] App stopping: AndroidNativeApp (Canal Retro), session_id=2cdf6d8f-04af-41df-be48-c152016becb8
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:application_manager_impl.cc(1789)] App stopped: AndroidNativeApp (Canal Retro), session_id=2cdf6d8f-04af-41df-be48-c152016becb8
+01-01 15:10:12.232  2448  2448 E chromium: [2448:2448:ERROR:cast_web_service.cc(234)] Failed to erase session: 2cdf6d8f-04af-41df-be48-c152016becb8
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:resource_manager_impl.cc(245)] All resources released for app AndroidNativeApp (Canal Retro), session_id=2cdf6d8f-04af-41df-be48-c152016becb8
+01-01 15:10:12.232  2448  2448 E chromium: [2448:2448:ERROR:legacy_app_id_mapper_impl.cc(58)] Unknown app_id AndroidNativeApp
+01-01 15:10:12.232  2448  2448 E chromium: [2448:2448:ERROR:cast_metrics_helper.cc(130)] No start time for app: app_id=E8C28D3C
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:auto_volume.cc(515)] No current app anymore
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:application_manager_impl.cc(2070)] Focusing foreground application: session=737dbe20-919d-47a6-bbbd-e2bc68646855
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:api_reboot_idle_checker.cc(104)] active_activities count=0
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:media_classifier_manager.cc(159)] app_id: E8C28D3C, is_spoken_word_app: 0
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:media_classifier_manager.cc(169)] app_id: E8C28D3C, is_movie_app: 0
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:cast_session_manager_impl.cc(850)] Sending 0 media sessions. (from:OnCurrentAppChanged@chromecast/internal/receiver/cast_session/cast_session_manager_impl.cc:782)
+01-01 15:10:12.232  2448  2448 W chromium: [2448:2448:WARNING:media_control_handler.cc(59)] Unknown player state: 
+01-01 15:10:12.232  2448  2448 W chromium: [2448:2448:WARNING:media_control_handler.cc(59)] Unknown player state: 
+01-01 15:10:12.232  2448  2448 I chromium: [2448:2448:INFO:application_message_handler.cc(853)] Cast V2 IPC closed: app_id=AndroidNativeApp
+01-01 15:10:12.244  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.21): CastV2.Connection.Connect.In
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.22): CastV2.Connection.Connect.In
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.23): CastV2.Connection.Connect.In
+01-01 15:10:12.245  2448  2542 E chromium: [2448:2542:ERROR:v2_transport.cc(1021)] Invalid connection: 2cdf6d8f-04af-41df-be48-c152016becb8:local-client.17:mediacontrol-0
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.17): CastV2.Connection.Close.Out
+01-01 15:10:12.245  2448  2542 E chromium: [2448:2542:ERROR:v2_transport.cc(1021)] Invalid connection: 2cdf6d8f-04af-41df-be48-c152016becb8:local-client.18:mediacontrol-0
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.18): CastV2.Connection.Close.Out
+01-01 15:10:12.245  2448  2542 E chromium: [2448:2542:ERROR:v2_transport.cc(1021)] Invalid connection: 2cdf6d8f-04af-41df-be48-c152016becb8:local-client.19:mediacontrol-0
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.19): CastV2.Connection.Close.Out
+01-01 15:10:12.245  2448  2542 E chromium: [2448:2542:ERROR:v2_transport.cc(1021)] Invalid connection: 2cdf6d8f-04af-41df-be48-c152016becb8:local-client.20:mediacontrol-0
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:metrics_recorder.cc(188)] Cast v2 action(socket_id=local-client.20): CastV2.Connection.Close.Out
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:v2_transport.cc(451)] Removed Cast V2 endpoint: id=2cdf6d8f-04af-41df-be48-c152016becb8
+01-01 15:10:12.245  2448  2542 I chromium: [2448:2542:INFO:v2_transport.cc(1215)] Heartbeat for V2TransportImpl stopping
+01-01 15:10:12.245  2448  2541 I chromium: [2448:2541:INFO:mdns_cast_service.cc(759)] Device discovery state is idle
+01-01 15:10:14.013  4190  4242 I Finsky  : [62] ItemStore: Not cached: cl.canalretro.tv
+01-01 15:10:14.259  2448  2541 I chromium: [2448:2541:INFO:mdns_app_filter.cc(1768)] MdnsAppFilter: Done announcing.
+01-01 15:10:14.755  4190  4236 E Finsky  : [58] ItemStore: getItems RPC failed for item cl.canalretro.tv
+01-01 15:10:16.043   491  1333 W InputManager-JNI: Input channel object 'd0598f9 cl.canalretro.tv/cl.canalretro.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 15:10:16.078   491  4034 I MediaFocusControl: abandonAudioFocus() from uid/pid 10080/3113 clientId=android.media.AudioManager@352bc66org.chromium.content.browser.AudioFocusDelegate@c857ba7
+01-01 15:10:16.576   491  1053 I ActivityManager: Killing 3152:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a80i0 (adj 0): isolated not needed
