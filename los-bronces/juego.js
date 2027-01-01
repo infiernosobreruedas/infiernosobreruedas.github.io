@@ -246,28 +246,26 @@ function cli0(id, f) { $(id).addEventListener('pointerdown', e => { e.preventDef
 const enCab = () => CB.on && CB.listo > 1 && !pie_() && (modo === 'juego' || modo === 'pausa') && intro <= 0 && !cT;
 function camara() { if (modo !== 'juego' || pie_()) return; CB.on = !CB.on; $('bCam').classList.remove('nue'); try { localStorage.setItem('bronces-cabina', CB.on ? 'si' : 'no'); } catch (_) { } SON.boton(); }
 function tamCab() { const s = CB.sc = Math.max(W / 1672, H / 941); CB.ox = (W - 1672 * s) / 2; CB.oy = (H - 941 * s) * .52; CB.hor = (290 * s + CB.oy) / H; }
-// boton, x, y, radio sobre la foto de la cabina; todos giran con el manubrio
-const BOT = [['bF', 552, 776, 58], ['bM', 684, 738, 43], ['bT', 1060, 778, 58], ['bR', 930, 738, 43], ['bI', 392, 620, 55], ['bD', 1222, 668, 55]];
 function mueveCab(dt) {
-  if (CB.w !== W || CB.h !== H) { CB.w = W; CB.h = H; tamCab(); for (const [id, , , q] of BOT) $(id).style.setProperty('--d', Math.max(40, q * 2 * CB.sc) + 'px'); const k = $('bK').style; k.setProperty('--dw', 172 * CB.sc + 'px'); k.setProperty('--dh', 40 * CB.sc + 'px'); k.setProperty('--d', 40 * CB.sc + 'px'); }
-  CB.a += (cl(pl.lat / 13.5, -1, 1) * 10.5 - CB.a) * Math.min(1, 14 * dt); CB.tt -= dt; const v = sac * 3.2 + (pl.turbo ? 1.1 : 0) + pl.v / 46 * .25, dx = CB.ox + rnd(-v, v) * .5, dy = CB.oy + rnd(-v, v), s = CB.sc, r = CB.a / 57.296, c = Math.cos(r), n = Math.sin(r);
+  if (CB.w !== W || CB.h !== H) { CB.w = W; CB.h = H; tamCab(); }
+  CB.a += (cl(pl.lat / 13.5, -1, 1) * 10.5 - CB.a) * Math.min(1, 14 * dt); CB.tt -= dt; const v = sac * 3.2 + (pl.turbo ? 1.1 : 0) + pl.v / 46 * .25, dx = CB.ox + rnd(-v, v) * .5, dy = CB.oy + rnd(-v, v), s = CB.sc;
   $('cab').style.transform = `translate(${dx}px,${dy}px) scale(${s})`; $('cabM').style.transform = `rotate(${CB.a}deg)`;
-  for (const [id, x, y] of BOT) { const X = 806 + (x - 806) * c - (y - 815) * n, Y = 815 + (x - 806) * n + (y - 815) * c; $(id).style.setProperty('--tr', `translate(${dx + X * s}px,${dy + Y * s}px) translate(-50%,-50%) rotate(${CB.a}deg)`); }
-  $('bK').style.setProperty('--tr', `translate(${dx + 1492 * s}px,${dy + 714 * s}px)`);
-  const e = (id, k) => $(id).classList.toggle('enc', !!k); e('bF', ap('fuego')); e('bT', pl.turbo); e('bR', ap('freno')); e('bI', CB.a < -4); e('bD', CB.a > 4); if (CB.n++ % 2 === 0) reloj_();
+  if (CB.n++ % 2 === 0) reloj_();
 }
 const cr = $('cabR').getContext('2d');
 function reloj_() { // agujas, velocidad y pantalla del PHANTOM
   const x = cr, F = '"Barlow Condensed","Arial Narrow",sans-serif'; x.setTransform(1, 0, 0, 1, -560, -495); x.clearRect(560, 495, 1112, 275);
   const ag = (cx, cy, r, k) => { const a = (150 + 240 * cl(k, 0, 1.02)) / 57.296, c = Math.cos(a), s = Math.sin(a); x.strokeStyle = '#ff2e1c'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - c * 13, cy - s * 13); x.lineTo(cx + c * (r - 20), cy + s * (r - 20)); x.stroke(); x.fillStyle = '#2a2525'; x.strokeStyle = '#6a6060'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, 9, 0, 6.3); x.fill(); x.stroke(); };
   const k = Math.round(pl.v * 3.6), m = pl.v < 2 ? 0 : pl.v / 11.5 % 1; CB.rpm = (CB.rpm || 1) + ((pl.v < 2 ? .9 : 2.6 + m * 3.6 + (pl.turbo ? 1.5 : 0)) - (CB.rpm || 1)) * .25;
-  ag(636, 627, 73, pl.en / 100); ag(805, 592, 94, CB.rpm / 8 + Math.sin(t * 40) * .004); ag(1146, 562, 46, .35 + k / 700); ag(987, 628, 85, k / 300); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.font = '700 36px ' + F; x.fillText(k, 987, 671);
-  // pantalla
-  const men = CB.tt > 0 && CB.tx, oj = $('oL').querySelector('div:not(.ok)'), ti = men ? CB.tx : $('meta').textContent || (oj ? oj.textContent : 'PHANTOM X-01'); if (men) { x.fillStyle = '#a3171a'; x.fillRect(1296, 548, 376, 46); } x.fillStyle = men ? '#fff' : '#f0b429'; x.font = '700 32px ' + F; x.fillText(ti, 1484, 573, 356);
-  x.save(); x.beginPath(); x.rect(1306, 600, 176, 154); x.clip(); x.fillStyle = '#1d1f16'; x.fillRect(1306, 600, 176, 154); x.drawImage($('mapa'), 1294, 582, 200, 200); x.restore(); x.strokeStyle = '#5a6268'; x.lineWidth = 1.5; x.strokeRect(1306, 600, 176, 154);
-  const li = mision === 3 ? $('disK').textContent : $('sitio').hidden ? '' : $('sitio').lastChild.textContent; if (li) { x.fillStyle = '#000a'; x.fillRect(1306, 728, 176, 26); x.fillStyle = '#fff'; x.font = '600 22px ' + F; x.fillText(li, 1394, 742); }
-  x.textAlign = 'left'; const ba = (y, n, v, c) => { x.fillStyle = '#e6e8ea'; x.font = '600 21px ' + F; x.fillText(n, 1492, y); x.fillStyle = '#2a2e34'; x.fillRect(1492, y + 13, 172, 10); x.fillStyle = c; x.fillRect(1492, y + 13, 172 * cl(v, 0, 1), 10); }; ba(612, 'BLINDAJE', pl.hp / 100, pl.hp < 30 ? (t * 4 % 1 < .5 ? '#ff3a2a' : '#7a1710') : '#5bd12f'); ba(652, 'TURBO', pl.en / 100, '#46a8ff');
-  x.fillStyle = '#e6e8ea'; x.font = '600 21px ' + F; x.fillText('MISILES', 1492, 694, 74); for (let i = 0; i < 5; i++) { x.fillStyle = i < pl.mis ? '#ff5a3c' : '#33373d'; x.fillRect(1574 + i * 18, 684, 12, 18); }
+  ag(636, 627, 73, pl.en / 100); ag(805, 592, 94, CB.rpm / 8 + Math.sin(t * 40) * .004); ag(1146, 562, 46, pl.hp / 100); ag(987, 628, 85, k / 300); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.font = '700 36px ' + F; x.fillText(k, 987, 671);
+  // pantalla: completa en la tele; con los botones tactiles encima, todo queda en la parte que no tapan
+  const tv = document.body.classList.contains('sinT'); if (!tv && CB.n % 30 === 1 || !CB.lib) { const q = $('bK').offsetLeft, m = Math.min(q || W, $('bT').offsetLeft || W); CB.lib = tv ? 1664 : cl((m - CB.ox) / CB.sc - 8, 1440, 1664); } const X0 = 1304, X1 = tv ? 1664 : CB.lib, an = X1 - X0;
+  const men = CB.tt > 0 && CB.tx, oj = $('oL').querySelector('div:not(.ok)'), ti = men ? CB.tx : $('meta').textContent || (oj ? oj.textContent : 'PHANTOM X-01'); if (men) { x.fillStyle = '#a3171a'; x.fillRect(1296, 548, X1 - 1288, 42); } x.fillStyle = men ? '#fff' : '#f0b429'; x.font = '700 30px ' + F; x.fillText(ti, (X0 + X1) / 2, 571, an - 4);
+  const ba = (X, y, w, n, v, c) => { x.textAlign = 'left'; x.fillStyle = '#e6e8ea'; x.font = '600 21px ' + F; x.fillText(n, X, y, w); x.fillStyle = '#2a2e34'; x.fillRect(X, y + 13, w, 10); x.fillStyle = c; x.fillRect(X, y + 13, w * cl(v, 0, 1), 10); }, vc = pl.hp < 30 ? (t * 4 % 1 < .5 ? '#ff3a2a' : '#7a1710') : '#5bd12f';
+  const mapa = (X, Y, w, a) => { x.save(); x.beginPath(); x.rect(X, Y, w, a); x.clip(); x.fillStyle = '#1d1f16'; x.fillRect(X, Y, w, a); x.drawImage($('mapa'), X + w / 2 - 100, Y + a / 2 - (a < 130 ? 146 : 95), 200, 200); x.restore(); x.strokeStyle = '#5a6268'; x.lineWidth = 1.5; x.strokeRect(X, Y, w, a); const li = mision === 3 ? $('disK').textContent : $('sitio').hidden ? '' : $('sitio').lastChild.textContent; if (li) { x.font = '600 22px ' + F; x.textAlign = 'left'; const q = x.measureText(li).width + 12; x.fillStyle = '#000b'; x.fillRect(X + 1, Y + 1, q, 26); x.fillStyle = '#fff'; x.fillText(li, X + 6, Y + 15); } };
+  if (!tv) { ba(X0, 606, an, 'BLINDAJE ' + Math.ceil(pl.hp), pl.hp / 100, vc); mapa(X0, 638, an, 120); return; }
+  mapa(1306, 600, 176, 154); ba(1492, 612, 172, 'BLINDAJE', pl.hp / 100, vc); ba(1492, 652, 172, 'TURBO', pl.en / 100, '#46a8ff');
+  x.fillStyle = '#e6e8ea'; x.font = '600 21px ' + F; x.fillText('MISILES', 1492, 696, 74); for (let i = 0; i < 5; i++) { x.fillStyle = i < pl.mis ? '#ff5a3c' : '#33373d'; x.fillRect(1574 + i * 18, 686, 12, 18); } x.fillStyle = '#e6e8ea'; x.fillText('BOTIQUÍN', 1492, 736, 90); x.textAlign = 'right'; x.fillStyle = '#f0b429'; x.font = '700 30px ' + F; x.fillText(pl.med, 1662, 737);
 }
 
 // ---------- textos
