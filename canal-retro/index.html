@@ -76,7 +76,7 @@ var CANALES=[
   ['j25Htq9yDn0','Los Tres','Déjate Caer',1995]]}
 ];
 function $(i){return document.getElementById(i)}
-var R=document.documentElement,B=document.body,player,listo=false,andando=false,canal=0,pos=0,malos={},tInfo,colas;
+var R=document.documentElement,B=document.body,player,listo=false,andando=false,canal=0,pos=0,malos={},turno=0,fallo=0,tInfo,colas;
 function escala(){var w=window.innerWidth,h=window.innerHeight;R.style.fontSize=(h>w?w/9:Math.min(w/19.2,h/10.8))+'px'}
 window.addEventListener('resize',escala);escala();
 [].forEach.call(document.querySelectorAll('.bars'),function(e){['#f8ead2','#f2c14e','#4fa3a5','#e9724c','#b8405e'].forEach(function(c){var i=document.createElement('i');i.style.background=c;e.appendChild(i)})});
@@ -99,11 +99,11 @@ function pinta(){
 }
 function info(){B.classList.add('info');clearTimeout(tInfo);tInfo=setTimeout(function(){B.classList.remove('info')},6000)}
 function pon(p){
- if(p<0){$('song').textContent='Este canal no tiene videos disponibles';$('artist').textContent='Prueba con otro canal';if(player&&player.stopVideo)player.stopVideo();return}
- pos=p;pinta();info();player.loadVideoById(colas[canal][pos][0]);
+ if(p<0){turno++;$('song').textContent='Canal sin señal';$('artist').textContent='YouTube no dejó ver estos videos aquí (código '+fallo+'). Elige el canal otra vez para reintentar.';$('next').textContent='';if(player&&player.stopVideo)player.stopVideo();return}
+ turno++;pos=p;pinta();info();player.loadVideoById(colas[canal][pos][0]);
 }
 function mueve(d){if(andando)pon(busca(pos+d,d))}
-function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}pos=0;pinta();pon(busca(0,1))}
+function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}CANALES[canal].v.forEach(function(v){delete malos[v[0]]});pos=0;pinta();pon(busca(0,1))}
 function grande(on){
  B.classList.toggle('full',on);if(on)info();
  try{if(on){var f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){var p=f.call(R);if(p&&p.catch)p.catch(function(){})}}
@@ -132,7 +132,11 @@ window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,disablekb:1,iv_load_policy:3,origin:location.origin},
  events:{onReady:function(){listo=true;$('msg').textContent='Pulsa OK para empezar'},
   onStateChange:function(e){if(andando&&e.data===0)mueve(1)},
-  onError:function(){if(!andando)return;malos[colas[canal][pos][0]]=1;setTimeout(function(){pon(busca(pos+1,1))},800)}}});
+  onError:function(e){
+   if(!andando)return;var t=turno,id=colas[canal][pos][0],real='';
+   try{real=player.getVideoData().video_id||''}catch(x){}
+   if(real&&real!==id)return; // aviso atrasado de otro video
+   fallo=e.data;malos[id]=1;setTimeout(function(){if(t===turno)pon(busca(pos+1,1))},800)}}});
 };
 pinta();
 if(location.protocol==='file:')$('msg').textContent='Esta página funciona solo publicada en internet. Súbela a Netlify y ábrela desde ahí.';
