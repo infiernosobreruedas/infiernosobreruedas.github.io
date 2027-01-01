@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
         if (!listo) return true;
         if (t.equals("Enter")) {
             if (baja && rep == 0) largo = false;
-            else if (baja && !largo && e.getEventTime() - e.getDownTime() > 450) { largo = true; puntero(!hay); }
+            else if (baja && !largo && (e.isLongPress() || e.getEventTime() - e.getDownTime() > 450)) { largo = true; puntero(!hay); }
             else if (!baja && !largo) { if (hay) toca(); else js("window.canalTecla&&canalTecla('Enter')"); }
         } else if (baja) {
             if (hay && t.startsWith("Arrow")) muevePuntero(k, rep);
