@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Canal Retro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;700&display=swap">
+<style>
+/* 1rem = 100 px de un lienzo de 1920x1080 */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#2a1626;color:#f8ead2;font:400 .3rem "Fira Sans",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#app{position:relative;width:19.2rem;height:10.8rem;margin:0 auto}
+.t{font-family:Anton,Impact,sans-serif;font-weight:400}
+#logo{position:absolute;left:.8rem;top:.54rem;font-size:.54rem;line-height:1;text-transform:uppercase;display:flex;align-items:center}
+.bars{display:flex;height:.46rem;margin-right:.2rem}.bars i{width:.13rem}
+#clock{position:absolute;right:.8rem;top:.6rem;font-size:.36rem}
+#stage{position:absolute;left:.8rem;top:1.5rem;width:11.2rem;height:6.3rem;background:#000}
+#stage iframe,#yt{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+#now{position:absolute;left:.8rem;top:8.02rem;width:11.2rem}
+#song{font-size:.6rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artist{font-size:.36rem;color:#f2c14e}
+#list{position:absolute;left:12.6rem;top:1.5rem;width:5.8rem}
+.ch{height:1.04rem;display:flex;align-items:center;padding:0 .28rem;font-size:.34rem;font-weight:500;border-bottom:1px solid #4a2c44;cursor:pointer}
+.ch .n{font-size:.4rem;width:.9rem;color:#c79bb0}.ch .q{margin-left:auto;font-size:.26rem;font-weight:400;color:#c79bb0}
+.ch.on{background:#f2c14e;color:#2a1626;border-radius:.1rem;height:1.24rem;font-size:.42rem;font-weight:700}
+.ch.on .n{font-size:.54rem;color:#2a1626}.ch.on .q{color:#2a1626}
+#next{margin-top:.4rem;padding:0 .28rem;color:#dcc0c9;font-size:.28rem;line-height:1.5}#next b{display:block;color:#f8ead2;font-weight:500;font-size:.34rem}
+#bar{position:absolute;left:.8rem;bottom:.38rem;display:flex}
+.b{border:2px solid #7a5070;border-radius:.1rem;padding:.13rem .28rem;margin-right:.2rem;font-size:.28rem;cursor:pointer}
+.b:hover,.ch:not(.on):hover{background:#4a2c44}
+#strip{display:none;position:fixed;left:0;right:0;bottom:0;height:2.1rem;background:#2a1626;padding:0 .8rem;align-items:center}
+#sn{font-size:1.2rem;line-height:1;color:#f2c14e;margin-right:.5rem}
+#ss{font-size:.56rem;line-height:1.25}#sx{margin-left:auto;text-align:right;font-size:.28rem;color:#dcc0c9}
+#start{position:fixed;left:0;top:0;right:0;bottom:0;background:#2a1626;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+#start .t{font-size:1.9rem;line-height:1.1;text-transform:uppercase}#start .bars{height:.3rem;margin:.1rem 0 .6rem}#start .bars i{width:1.2rem}
+#msg{font-size:.42rem;max-width:14rem;line-height:1.4}
+.full #stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100%}
+.full #logo,.full #clock,.full #now,.full #list,.full #bar{visibility:hidden}
+.full.info #strip{display:flex}
+@media (orientation:portrait){
+ body{overflow:auto}#app{width:100%;height:auto;padding:.5rem}
+ #logo,#clock,#stage,#now,#list,#bar{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%}
+ #clock{display:none}#stage{height:0;padding-bottom:56.25%;margin:.5rem 0}.full #stage{position:fixed;margin:0;padding:0}
+ #bar{margin:.5rem 0;justify-content:space-between}.b{margin:0}#now{margin-bottom:.2rem}
+}
+</style></head><body>
+<div id="app">
+ <div id="logo" class="t"><span class="bars"></span>Canal Retro</div><div id="clock"></div>
+ <div id="stage"><div id="yt"></div></div>
+ <div id="now"><div id="song" class="t"></div><div id="artist"></div></div>
+ <div id="bar"><div class="b" id="bp">◀ Anterior</div><div class="b" id="bn">Siguiente ▶</div><div class="b" id="bf">OK Pantalla completa</div></div>
+ <div id="list"><div id="chs"></div><div id="next"></div></div>
+</div>
+<div id="strip"><div id="sn" class="t"></div><div><div id="ss" class="t"></div><div id="sa" style="font-size:.34rem"></div></div><div id="sx"></div></div>
+<div id="start"><div class="t">Canal Retro</div><span class="bars"></span><div id="msg">Cargando…</div></div>
+<script>
+// PARA AGREGAR VIDEOS: [id de YouTube, artista, canción, año]
+var CANALES=[
+ {n:'Años 80',v:[
+  ['djV11Xbc914','a-ha','Take On Me',1985],
+  ['dQw4w9WgXcQ','Rick Astley','Never Gonna Give You Up',1987],
+  ['1w7OgIMMRc4',"Guns N' Roses","Sweet Child O' Mine",1988],
+  ['PIb6AZdTr-A','Cyndi Lauper','Girls Just Want to Have Fun',1983],
+  ['9jK-NcRmVcw','Europe','The Final Countdown',1986]]},
+ {n:'Años 90',v:[
+  ['hTWKbfoikeg','Nirvana','Smells Like Teen Spirit',1991],
+  ['XFkzRNyygfk','Radiohead','Creep',1992],
+  ['6Ejga4kJUts','The Cranberries','Zombie',1994],
+  ['NUTGr5t3MoY','Green Day','Basket Case',1994],
+  ['4JkIs37a2JE','Jamiroquai','Virtual Insanity',1996]]},
+ {n:'Rock en español',v:[
+  ['T_FkEw27XJ0','Soda Stereo','De Música Ligera',1990],
+  ['jQfzlihiSxg','Los Prisioneros','Tren al Sur',1990],
+  ['hReAuaAuJOE','Enanitos Verdes','Lamento Boliviano',1994],
+  ['h0p8yTqj8i4','Maná','Oye Mi Amor',1992],
+  ['pjPA7CXutDw','Los Fabulosos Cadillacs','Matador',1993],
+  ['j25Htq9yDn0','Los Tres','Déjate Caer',1995]]}
+];
+function $(i){return document.getElementById(i)}
+var R=document.documentElement,B=document.body,player,listo=false,andando=false,canal=0,pos=0,malos={},tInfo,colas;
+function escala(){var w=window.innerWidth,h=window.innerHeight;R.style.fontSize=(h>w?w/9:Math.min(w/19.2,h/10.8))+'px'}
+window.addEventListener('resize',escala);escala();
+[].forEach.call(document.querySelectorAll('.bars'),function(e){['#f8ead2','#f2c14e','#4fa3a5','#e9724c','#b8405e'].forEach(function(c){var i=document.createElement('i');i.style.background=c;e.appendChild(i)})});
+function reloj(){var d=new Date();$('clock').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}reloj();setInterval(reloj,10000);
+function mezcla(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+colas=CANALES.map(function(c){return mezcla(c.v)});
+try{canal=Math.min(CANALES.length-1,Math.max(0,parseInt(localStorage.getItem('canal'),10)||0))}catch(e){}
+function num(i){return ('0'+(i+1)).slice(-2)}
+function busca(desde,paso){var q=colas[canal],L=q.length;for(var k=0;k<L;k++){var p=((desde+k*paso)%L+L)%L;if(!malos[q[p][0]])return p}return -1}
+function pinta(){
+ var v=colas[canal][pos],s=busca(pos+1,1),x=s<0?null:colas[canal][s];
+ $('song').textContent=$('ss').textContent=v[2];$('artist').textContent=$('sa').textContent=v[1]+', '+v[3];
+ $('sn').textContent=num(canal);
+ $('sx').textContent='Canal '+CANALES[canal].n+(x?'. Después: '+x[2]:'');
+ $('next').textContent='';if(x){$('next').textContent='Después';var b=document.createElement('b');b.textContent=x[2]+', '+x[1];$('next').appendChild(b)}
+ $('chs').textContent='';
+ CANALES.forEach(function(c,i){var d=document.createElement('div');d.className='ch'+(i===canal?' on':'');
+  [['n t',num(i)],['',c.n],['q',c.v.length]].forEach(function(z){var e=document.createElement('span');e.className=z[0];e.textContent=z[1];d.appendChild(e)});
+  d.onclick=function(){ponCanal(i)};$('chs').appendChild(d)});
+}
+function info(){B.classList.add('info');clearTimeout(tInfo);tInfo=setTimeout(function(){B.classList.remove('info')},6000)}
+function pon(p){
+ if(p<0){$('song').textContent='Este canal no tiene videos disponibles';$('artist').textContent='Prueba con otro canal';if(player&&player.stopVideo)player.stopVideo();return}
+ pos=p;pinta();info();player.loadVideoById(colas[canal][pos][0]);
+}
+function mueve(d){if(andando)pon(busca(pos+d,d))}
+function ponCanal(i){if(!andando)return;canal=(i+CANALES.length)%CANALES.length;try{localStorage.setItem('canal',canal)}catch(e){}pos=0;pinta();pon(busca(0,1))}
+function grande(on){
+ B.classList.toggle('full',on);if(on)info();
+ try{if(on){var f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){var p=f.call(R);if(p&&p.catch)p.catch(function(){})}}
+ else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)B.classList.remove('full')});
+function empieza(){if(!listo||andando)return;andando=true;$('start').style.display='none';pon(busca(0,1))}
+$('start').onclick=empieza;$('bp').onclick=function(){mueve(-1)};$('bn').onclick=function(){mueve(1)};$('bf').onclick=function(){grande(true)};
+document.addEventListener('keydown',function(e){
+ var k=e.key,c=e.keyCode,full=B.classList.contains('full');
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(k==='Enter'||c===13||c===23){if(e.repeat)return;andando?grande(!full):empieza()}
+ else if(!andando)return;
+ else if(k==='ArrowUp'||k==='ChannelUp')ponCanal(canal-1);
+ else if(k==='ArrowDown'||k==='ChannelDown')ponCanal(canal+1);
+ else if(k==='ArrowLeft'||k==='MediaTrackPrevious')mueve(-1);
+ else if(k==='ArrowRight'||k==='MediaTrackNext')mueve(1);
+ else if(k===' '||k==='MediaPlayPause'){player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
+ else if(full&&(k==='Escape'||k==='Backspace'||k==='GoBack'))grande(false);
+ else return;
+ e.preventDefault();
+});
+// Si el foco queda dentro de YouTube, el control dejaría de responder: lo recuperamos.
+window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'){a.blur();window.focus()}},1500)});
+window.onYouTubeIframeAPIReady=function(){
+ player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,disablekb:1,iv_load_policy:3,origin:location.origin},
+ events:{onReady:function(){listo=true;$('msg').textContent='Pulsa OK para empezar'},
+  onStateChange:function(e){if(andando&&e.data===0)mueve(1)},
+  onError:function(){if(!andando)return;malos[colas[canal][pos][0]]=1;setTimeout(function(){pon(busca(pos+1,1))},800)}}});
+};
+pinta();
+if(location.protocol==='file:')$('msg').textContent='Esta página funciona solo publicada en internet. Súbela a Netlify y ábrela desde ahí.';
+else{var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){$('msg').textContent='No se pudo conectar con YouTube. Revisa el internet y vuelve a cargar.'};document.head.appendChild(s)}
+</script></body></html>
